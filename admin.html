@@ -1,0 +1,1730 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>لوحة التحكم | Figano Apps Admin</title>
+  <link id="siteFavicon" rel="icon" type="image/png" href="assets/figano_logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #10b981;
+      --primary-hover: #059669;
+      --primary-dark: #044e54;
+      --gradient-brand: linear-gradient(135deg, #10b981 0%, #059669 48%, #044e54 100%);
+      --bg-page: #091314;
+      --bg-card: #102022;
+      --bg-subtle: #152b2e;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border-color: #1e3a3d;
+      --danger: #ef4444;
+      --warning: #f59e0b;
+      --radius-lg: 22px;
+      --radius-md: 14px;
+      --shadow-md: 0 12px 30px rgba(0, 0, 0, 0.38);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      color-scheme: dark;
+    }
+
+    body {
+      font-family: 'Readex Pro', sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 18px;
+    }
+
+    /* Login Screen */
+    .login-wrapper {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .login-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 26px;
+      padding: 36px 28px;
+      width: 100%;
+      max-width: 430px;
+      box-shadow: var(--shadow-md);
+      text-align: center;
+    }
+
+    .login-logo {
+      width: 68px;
+      height: 68px;
+      border-radius: 18px;
+      overflow: hidden;
+      margin: 0 auto 16px;
+      background: var(--gradient-brand);
+      border: 1px solid rgba(255,255,255,0.14);
+    }
+
+    .login-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .login-card h1 {
+      font-size: 1.45rem;
+      margin-bottom: 6px;
+    }
+
+    .login-card p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+
+    /* Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      backdrop-filter: blur(14px);
+      background: rgba(16, 32, 34, 0.92);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 74px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text-main);
+    }
+
+    .brand-logo {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--gradient-brand);
+      flex-shrink: 0;
+    }
+
+    .brand-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .brand-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    .brand-title span {
+      color: var(--primary);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-family: 'Readex Pro', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      text-decoration: none;
+      transition: transform 0.18s, opacity 0.18s, border-color 0.18s;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: var(--gradient-brand);
+      color: #fff;
+      box-shadow: 0 6px 18px rgba(5, 150, 105, 0.28);
+    }
+
+    .btn-secondary {
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      border-color: var(--border-color);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.14);
+      color: #f87171;
+      border-color: rgba(239, 68, 68, 0.35);
+    }
+
+    .btn-danger:hover {
+      background: #ef4444;
+      color: #fff;
+    }
+
+    .btn-sm {
+      padding: 7px 12px;
+      font-size: 0.82rem;
+      border-radius: 10px;
+    }
+
+    /* Status Bar */
+    .sync-banner {
+      margin: 20px 0;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 18px;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .sync-status {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.9rem;
+    }
+
+    .dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: var(--warning);
+      flex-shrink: 0;
+    }
+
+    .dot.connected {
+      background: var(--primary);
+      box-shadow: 0 0 10px var(--primary);
+    }
+
+    /* Tabs */
+    .tabs-bar {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 12px;
+      overflow-x: auto;
+    }
+
+    .tab-btn {
+      background: var(--bg-card);
+      color: var(--text-muted);
+      border: 1px solid var(--border-color);
+      padding: 10px 20px;
+      border-radius: 12px;
+      font-family: 'Readex Pro', sans-serif;
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    /* Apps List Cards */
+    .toolbar-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .admin-apps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 350px), 1fr));
+      gap: 20px;
+    }
+
+    .admin-app-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 20px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .app-head {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .app-head img {
+      width: 60px;
+      height: 60px;
+      border-radius: 16px;
+      object-fit: cover;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      flex-shrink: 0;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+
+    .badge-available {
+      background: rgba(16, 185, 129, 0.16);
+      color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+    }
+
+    .badge-soon {
+      background: rgba(245, 158, 11, 0.16);
+      color: #fbbf24;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+    }
+
+    .card-footer-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-color);
+    }
+
+    /* Form & Editor */
+    .editor-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 24px;
+      padding: 28px 24px;
+      margin-bottom: 30px;
+    }
+
+    .form-section-title {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin: 26px 0 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .form-section-title:first-of-type {
+      margin-top: 0;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field.full {
+      grid-column: 1 / -1;
+    }
+
+    .field label {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .field small {
+      color: var(--text-muted);
+      font-size: 0.78rem;
+    }
+
+    input[type="text"],
+    input[type="password"],
+    input[type="url"],
+    input[type="number"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border-color);
+      background: var(--bg-page);
+      color: var(--text-main);
+      font-family: 'Readex Pro', sans-serif;
+      font-size: 0.92rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: var(--primary);
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--bg-subtle);
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+      cursor: pointer;
+    }
+
+    .checkbox-row input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+    }
+
+    /* Dynamic Repeater Rows */
+    .repeater-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .repeater-item {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 16px;
+      position: relative;
+    }
+
+    .repeater-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--primary);
+    }
+
+    .screenshot-preview-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 12px;
+    }
+
+    .screenshot-thumb-mini {
+      width: 48px;
+      height: 86px;
+      border-radius: 8px;
+      object-fit: cover;
+      background: var(--bg-page);
+      border: 1px solid var(--border-color);
+      flex-shrink: 0;
+    }
+
+    .icon-preview-box {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .icon-preview-box img {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      object-fit: cover;
+      border: 1px solid var(--border-color);
+      background: var(--bg-subtle);
+    }
+
+    /* Code Box */
+    .code-box {
+      background: #060d0e;
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 14px;
+      font-family: monospace;
+      font-size: 0.82rem;
+      color: #a7f3d0;
+      max-height: 240px;
+      overflow: auto;
+      direction: ltr;
+      text-align: left;
+      white-space: pre-wrap;
+      word-break: break-all;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(120px);
+      background: #044e54;
+      color: #fff;
+      padding: 14px 24px;
+      border-radius: 14px;
+      font-size: 0.93rem;
+      font-weight: 600;
+      z-index: 9999;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+      transition: transform 0.3s ease;
+      max-width: 92vw;
+      text-align: center;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 760px) {
+      .grid-2, .grid-3 {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Login View -->
+  <div id="loginView" class="login-wrapper">
+    <div class="login-card">
+      <div class="login-logo">
+        <img id="loginLogoImg" src="assets/figano_logo.png" alt="Figano Apps" />
+      </div>
+      <h1>لوحة تحكم <span style="color: var(--primary);">Figano Apps</span></h1>
+      <p>أدخل كلمة مرور الإدارة لإضافة وتعديل تطبيقاتك بسهولة</p>
+
+      <form id="loginForm" style="display: flex; flex-direction: column; gap: 14px; text-align: start;">
+        <div class="field">
+          <label for="loginPassword">كلمة المرور *</label>
+          <input type="password" id="loginPassword" required placeholder="أدخل كلمة المرور (الافتراضية: figano2026)" />
+        </div>
+
+        <button type="submit" class="btn btn-primary" id="loginSubmitBtn" style="width: 100%; padding: 13px;">
+          🔐 تسجيل الدخول
+        </button>
+      </form>
+
+      <div style="margin-top: 18px;">
+        <a href="index.html" style="color: var(--text-muted); font-size: 0.86rem; text-decoration: none;">← العودة إلى الموقع الرئيسي</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dashboard View -->
+  <div id="dashboardView" style="display: none;">
+    <header class="navbar">
+      <div class="container nav-inner">
+        <a href="index.html" class="brand">
+          <div class="brand-logo">
+            <img id="navLogoImg" src="assets/figano_logo.png" alt="Figano Apps" />
+          </div>
+          <span class="brand-title">لوحة تحكم <span>Figano Apps</span></span>
+        </a>
+
+        <div class="nav-actions">
+          <a href="index.html" target="_blank" class="btn btn-secondary btn-sm">🌐 معاينة الموقع</a>
+          <button type="button" id="saveAllCloudBtn" class="btn btn-primary btn-sm">☁️ حفظ ونشر التعديلات</button>
+          <button type="button" id="logoutBtn" class="btn btn-danger btn-sm">خروج</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container" style="padding-bottom: 60px;">
+      <!-- Sync Status Banner -->
+      <div class="sync-banner">
+        <div class="sync-status">
+          <span class="dot" id="syncDot"></span>
+          <span id="syncStatusText">الوضع المحلي: لم يتم ربط رابط Google Apps Script بعد (التعديلات محفوظة في متصفحك).</span>
+        </div>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <button type="button" class="btn btn-secondary btn-sm" onclick="switchTab('settings')">⚙️ إعدادات الربط السحابي</button>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <div class="tabs-bar">
+        <button type="button" class="tab-btn active" data-tab="apps" onclick="switchTab('apps')">📱 إدارة التطبيقات (<span id="appsCountBadge">0</span>)</button>
+        <button type="button" class="tab-btn" data-tab="editor" id="editorTabBtn" onclick="switchTab('editor')">➕ إضافة / تعديل تطبيق</button>
+        <button type="button" class="tab-btn" data-tab="settings" onclick="switchTab('settings')">⚙️ الربط السحابي والنسخ الاحتياطي</button>
+      </div>
+
+      <!-- TAB 1: Apps List -->
+      <section id="tab-apps" class="tab-panel active">
+        <div class="toolbar-row">
+          <div>
+            <h2 style="font-size: 1.3rem;">قائمة التطبيقات الحالية</h2>
+            <p style="color: var(--text-muted); font-size: 0.88rem;">يمكنك تعديل أي تطبيق، تغيير حالته (متاح / قريباً)، أو إضافة تطبيق جديد.</p>
+          </div>
+          <button type="button" class="btn btn-primary" onclick="startNewApp()">➕ إضافة تطبيق جديد</button>
+        </div>
+
+        <div class="admin-apps-grid" id="adminAppsGrid"></div>
+      </section>
+
+      <!-- TAB 2: App Editor -->
+      <section id="tab-editor" class="tab-panel">
+        <div class="editor-card">
+          <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-bottom: 20px;">
+            <h2 id="editorHeading" style="font-size: 1.35rem;">➕ إضافة تطبيق جديد</h2>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="switchTab('apps')">← إلغاء والعودة للقائمة</button>
+          </div>
+
+          <form id="appEditorForm">
+            <input type="hidden" id="editIndex" value="-1" />
+
+            <!-- 1. Basic Info -->
+            <div class="form-section-title">1️⃣ المعلومات الأساسية والهوية</div>
+            <div class="grid-3">
+              <div class="field">
+                <label for="f_name">اسم التطبيق بالعربية *</label>
+                <input type="text" id="f_name" required placeholder="مثال: كرني" />
+              </div>
+
+              <div class="field">
+                <label for="f_englishName">اسم التطبيق بالإنجليزية *</label>
+                <input type="text" id="f_englishName" required placeholder="مثال: Karni" dir="ltr" />
+              </div>
+
+              <div class="field">
+                <label for="f_id">المعرّف الفريد (ID بالانجليزية بدون فراغات) *</label>
+                <input type="text" id="f_id" required placeholder="مثال: karni" dir="ltr" />
+              </div>
+
+              <div class="field">
+                <label for="f_status">حالة التطبيق *</label>
+                <select id="f_status">
+                  <option value="available">🟢 متاح للتحميل (Available)</option>
+                  <option value="soon">🟡 قريباً (Coming Soon)</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="f_category">التصنيف بالعربية *</label>
+                <input type="text" id="f_category" required placeholder="مثال: المالية وإدارة الراتب" />
+              </div>
+
+              <div class="field">
+                <label for="f_categoryEn">التصنيف بالإنجليزية *</label>
+                <input type="text" id="f_categoryEn" required placeholder="e.g., Finance & Budgeting" dir="ltr" />
+              </div>
+
+              <div class="field">
+                <label for="f_badge">الشارة العلوية بالعربية</label>
+                <input type="text" id="f_badge" placeholder="مثال: متاح الآن • 24 ساعة مجاناً" />
+              </div>
+
+              <div class="field">
+                <label for="f_badgeEn">الشارة العلوية بالإنجليزية</label>
+                <input type="text" id="f_badgeEn" placeholder="e.g., Available Now • 24h Free Trial" dir="ltr" />
+              </div>
+
+              <div class="field">
+                <label for="f_accentColor">لون التمييز (Accent Color)</label>
+                <input type="text" id="f_accentColor" value="#10b981" dir="ltr" />
+              </div>
+
+              <div class="field full">
+                <label for="f_icon">مسار أو رابط أيقونة التطبيق *</label>
+                <div class="icon-preview-box">
+                  <img id="iconPreviewImg" src="" alt="Icon Preview" />
+                  <input type="text" id="f_icon" placeholder="assets/karni_icon.png أو رابط صورة مباشر https://..." dir="ltr" oninput="updateIconPreview()" />
+                </div>
+              </div>
+            </div>
+
+            <!-- 2. Descriptions -->
+            <div class="form-section-title">2️⃣ الشعار النصي والأوصاف (عربي وإنجليزي)</div>
+            <div class="grid-2">
+              <div class="field">
+                <label for="f_tagline">الشعار النصي المختصر (عربي)</label>
+                <input type="text" id="f_tagline" placeholder="رفيقك الذكي لإدارة الراتب..." />
+              </div>
+
+              <div class="field">
+                <label for="f_taglineEn">الشعار النصي المختصر (إنجليزي)</label>
+                <input type="text" id="f_taglineEn" placeholder="Your smart companion for..." dir="ltr" />
+              </div>
+
+              <div class="field">
+                <label for="f_shortDesc">الوصف المختصر لبطاقة الرئيسية (عربي) *</label>
+                <textarea id="f_shortDesc" rows="3" required></textarea>
+              </div>
+
+              <div class="field">
+                <label for="f_shortDescEn">الوصف المختصر لبطاقة الرئيسية (إنجليزي) *</label>
+                <textarea id="f_shortDescEn" rows="3" required dir="ltr"></textarea>
+              </div>
+
+              <div class="field">
+                <label for="f_fullDesc">الوصف التفصيلي لصفحة التطبيق (عربي)</label>
+                <textarea id="f_fullDesc" rows="3"></textarea>
+              </div>
+
+              <div class="field">
+                <label for="f_fullDescEn">الوصف التفصيلي لصفحة التطبيق (إنجليزي)</label>
+                <textarea id="f_fullDescEn" rows="3" dir="ltr"></textarea>
+              </div>
+            </div>
+
+            <!-- 3. Download Links -->
+            <div class="form-section-title">3️⃣ روابط التحميل والمتاجر (اترك الفارغ ليظهر «قريباً»)</div>
+            <div class="grid-3">
+              <div class="field">
+                <label for="f_apkUrl">رابط تحميل APK المباشر</label>
+                <input type="text" id="f_apkUrl" placeholder="https://t.me/..." dir="ltr" />
+              </div>
+
+              <div class="field">
+                <label for="f_playStoreUrl">رابط Google Play</label>
+                <input type="text" id="f_playStoreUrl" placeholder="https://play.google.com/..." dir="ltr" />
+              </div>
+
+              <div class="field">
+                <label for="f_appStoreUrl">رابط App Store</label>
+                <input type="text" id="f_appStoreUrl" placeholder="https://apps.apple.com/..." dir="ltr" />
+              </div>
+            </div>
+
+            <!-- 4. Trial & Pricing -->
+            <div class="form-section-title">4️⃣ الفترة التجريبية والاشتراك</div>
+            <div class="grid-2" style="margin-bottom: 14px;">
+              <div class="field">
+                <label for="f_trialTitle">عنوان البنر التعريفي / الفترة التجريبية (عربي)</label>
+                <input type="text" id="f_trialTitle" placeholder="🎁 فترة تجريبية مجانية لمدة 24 ساعة" />
+              </div>
+              <div class="field">
+                <label for="f_trialTitleEn">عنوان البنر التعريفي / الفترة التجريبية (إنجليزي)</label>
+                <input type="text" id="f_trialTitleEn" placeholder="🎁 24-Hour Full Free Trial" dir="ltr" />
+              </div>
+              <div class="field">
+                <label for="f_trialDesc">نص البنر (عربي)</label>
+                <input type="text" id="f_trialDesc" />
+              </div>
+              <div class="field">
+                <label for="f_trialDescEn">نص البنر (إنجليزي)</label>
+                <input type="text" id="f_trialDescEn" dir="ltr" />
+              </div>
+              <div class="field">
+                <label for="f_trialBadge">شارة البنر (عربي)</label>
+                <input type="text" id="f_trialBadge" placeholder="24 ساعة مجاناً • كل المزايا" />
+              </div>
+              <div class="field">
+                <label for="f_trialBadgeEn">شارة البنر (إنجليزي)</label>
+                <input type="text" id="f_trialBadgeEn" placeholder="24h Free • All Features" dir="ltr" />
+              </div>
+            </div>
+
+            <label class="checkbox-row" style="margin-bottom: 14px;">
+              <input type="checkbox" id="f_hasPricing" onchange="togglePricingFields()" />
+              <span>تفعيل بطاقات الأسعار والاشتراك المدفوع لهذا التطبيق</span>
+            </label>
+
+            <div id="pricingFieldsWrap" class="grid-3">
+              <div class="field">
+                <label for="f_priceAlgeria">السعر داخل الجزائر</label>
+                <input type="text" id="f_priceAlgeria" value="1000" dir="ltr" />
+              </div>
+              <div class="field">
+                <label for="f_currencyAlgeria">العملة بالعربية</label>
+                <input type="text" id="f_currencyAlgeria" value="دج" />
+              </div>
+              <div class="field">
+                <label for="f_currencyAlgeriaEn">العملة بالإنجليزية</label>
+                <input type="text" id="f_currencyAlgeriaEn" value="DZD" dir="ltr" />
+              </div>
+              <div class="field">
+                <label for="f_priceInternational">السعر الدولي</label>
+                <input type="text" id="f_priceInternational" value="$5" dir="ltr" />
+              </div>
+              <div class="field">
+                <label for="f_currencyInternational">العملة الدولية بالعربية</label>
+                <input type="text" id="f_currencyInternational" value="دولار" />
+              </div>
+              <div class="field">
+                <label for="f_currencyInternationalEn">العملة الدولية بالإنجليزية</label>
+                <input type="text" id="f_currencyInternationalEn" value="USD" dir="ltr" />
+              </div>
+            </div>
+
+            <!-- 5. Features Repeater -->
+            <div class="form-section-title">
+              <span>5️⃣ مميزات التطبيق (عربي وإنجليزي)</span>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="addFeatureRow()">➕ إضافة ميزة</button>
+            </div>
+            <div id="featuresRepeater" class="repeater-list"></div>
+
+            <!-- 6. Screenshots Repeater -->
+            <div class="form-section-title">
+              <span>6️⃣ صور ولقطات التطبيق (Screenshots)</span>
+              <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                <button type="button" class="btn btn-secondary btn-sm" onclick="batchAddScreenshots()">⚡ توليد مسارات صور تلقائياً</button>
+                <button type="button" class="btn btn-secondary btn-sm" onclick="addScreenshotRow()">➕ إضافة صورة</button>
+              </div>
+            </div>
+            <div id="screenshotsRepeater" class="repeater-list"></div>
+
+            <!-- Save Submit -->
+            <div style="margin-top: 28px; display: flex; gap: 12px; flex-wrap: wrap;">
+              <button type="submit" class="btn btn-primary" style="padding: 14px 28px; font-size: 1rem;">
+                💾 حفظ التطبيق ونشر التغييرات
+              </button>
+              <button type="button" class="btn btn-secondary" onclick="switchTab('apps')">إلغاء</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- TAB 3: Cloud Sync & Settings -->
+      <section id="tab-settings" class="tab-panel">
+        <div class="editor-card">
+          <div class="form-section-title">☁️ الربط مع Google Apps Script (لتحديث الموقع أونلاين)</div>
+          <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 16px;">
+            بعد نشر ملف <strong>Code.gs</strong> كـ Web App من حسابك في Google، الصق الرابط هنا واضغط حفظ:
+          </p>
+
+          <div class="grid-2" style="align-items: end;">
+            <div class="field full">
+              <label for="scriptUrlInput">رابط Google Apps Script Web App URL</label>
+              <input type="url" id="scriptUrlInput" placeholder="https://script.google.com/macros/s/AKfycb.../exec" dir="ltr" />
+            </div>
+          </div>
+
+          <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px;">
+            <button type="button" class="btn btn-primary" onclick="saveScriptUrl()">💾 حفظ الرابط واختبار الاتصال</button>
+            <button type="button" class="btn btn-secondary" onclick="pullFromCloud()">⬇️ جلب البيانات من السحابة</button>
+            <button type="button" class="btn btn-secondary" onclick="pushToCloud()">⬆️ رفع القائمة الحالية إلى السحابة</button>
+          </div>
+
+          <div class="form-section-title">🔐 تغيير كلمة مرور لوحة التحكم</div>
+          <div class="grid-3" style="align-items: end;">
+            <div class="field">
+              <label for="oldPassInput">كلمة المرور الحالية</label>
+              <input type="password" id="oldPassInput" />
+            </div>
+            <div class="field">
+              <label for="newPassInput">كلمة المرور الجديدة</label>
+              <input type="password" id="newPassInput" />
+            </div>
+            <div>
+              <button type="button" class="btn btn-secondary" onclick="changeAdminPassword()">تحديث كلمة المرور</button>
+            </div>
+          </div>
+
+          <div class="form-section-title">📦 النسخ الاحتياطي وتصدير الكود</div>
+          <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px;">
+            <button type="button" class="btn btn-secondary btn-sm" onclick="exportJsonBackup()">⬇️ تحميل نسخة احتياطية JSON</button>
+            <label class="btn btn-secondary btn-sm" style="cursor: pointer;">
+              ⬆️ استيراد ملف JSON
+              <input type="file" accept=".json" style="display: none;" onchange="importJsonBackup(event)" />
+            </label>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="generateDefaultAppsSnippet()">📋 توليد كود DEFAULT_APPS لملفات HTML</button>
+            <button type="button" class="btn btn-danger btn-sm" onclick="resetToFactoryDefaults()">🔄 استعادة التطبيقات الافتراضية</button>
+          </div>
+
+          <div id="codeSnippetContainer" style="display: none; margin-top: 12px;">
+            <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 6px;">
+              يمكنك نسخ هذا الكود واستبدال قسم <code>DEFAULT_APPS</code> في <code>index.html</code> و <code>app.html</code> ليصبح محفوظاً بشكل دائم حتى بدون إنترنت:
+            </p>
+            <div class="code-box" id="generatedCodeBox"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const STORAGE_APPS_KEY = "figano_apps_cache_v1";
+    const STORAGE_SCRIPT_URL_KEY = "figano_apps_script_url";
+    const STORAGE_PASS_KEY = "figano_admin_session_pass";
+    const DEFAULT_LOCAL_PASS = "figano2026";
+    const LOGO_PATH = "assets/figano_logo.png";
+
+    const DEFAULT_LOGO_SVG = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(
+      `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+        <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#10b981"/><stop offset="100%" stop-color="#044e54"/></linearGradient></defs>
+        <rect width="64" height="64" rx="16" fill="url(#g)"/>
+        <path d="M20 15h24v7.5H28.5v6.5h12.5v7.5H28.5V49H20V15z" fill="#ffffff"/>
+      </svg>`
+    );
+
+const DEFAULT_APPS = [
+      {
+        id: "karni",
+        name: "كرني",
+        englishName: "Karni",
+        tagline: "رفيقك الذكي لإدارة الراتب والمصاريف والديون",
+        taglineEn: "Your smart companion for salary, expense, and debt management",
+        shortDesc: "تطبيقك المالي المتكامل لتنظيم الراتب الشهري، حساب الصرف الآمن اليومي، تتبع المصاريف والالتزامات، جدولة الديون والسلف، وتحقيق أهداف الادخار.",
+        shortDescEn: "An all-in-one personal finance app to organize your monthly salary, calculate safe daily spending, track expenses & bills, manage debts, and reach savings goals.",
+        fullDesc: "تطبيقك المالي المتكامل لتنظيم الراتب الشهري، حساب الصرف الآمن اليومي، تتبع المصاريف والالتزامات، جدولة الديون والسلف، وتحقيق أهداف الادخار بواجهة سهلة وواضحة.",
+        fullDescEn: "An all-in-one personal finance app to organize your monthly salary, calculate your Safe Daily Spend, track daily expenses and fixed commitments, manage debts & loans, and hit your savings goals.",
+        category: "المالية وإدارة الراتب",
+        categoryEn: "Finance & Salary Budgeting",
+        status: "available",
+        badge: "متاح الآن • 24 ساعة مجاناً",
+        badgeEn: "Available Now • 24h Free Trial",
+        icon: "assets/karni_icon.png",
+        accentColor: "#10b981",
+        apkUrl: "https://t.me/karni_karni_karni/2",
+        playStoreUrl: "",
+        appStoreUrl: "",
+        trialTitle: "🎁 فترة تجريبية مجانية لمدة 24 ساعة",
+        trialTitleEn: "🎁 24-Hour Full Free Trial",
+        trialDesc: "استمتع بجميع مميزات تطبيق كرني كاملةً مجاناً فور تثبيت التطبيق قبل تفعيل الاشتراك.",
+        trialDescEn: "Explore every feature of Karni completely free for 24 hours right after installation before activating your lifetime license.",
+        trialBadge: "24 ساعة مجاناً • كل المزايا",
+        trialBadgeEn: "24h Free • All Features",
+        hasPricing: true,
+        priceAlgeria: "1000",
+        currencyAlgeria: "دج",
+        currencyAlgeriaEn: "DZD",
+        priceInternational: "$5",
+        currencyInternational: "دولار",
+        currencyInternationalEn: "USD",
+        features: [
+          { icon: "🛡️", title: "حساب «الصرف الآمن اليومي»", desc: "يحسب لك المبلغ الآمن للصرف يومياً بناءً على الأيام المتبقية في الشهر، مع حجز مبالغ التزاماتك الثابتة تلقائياً." },
+          { icon: "🧾", title: "تتبع المصاريف والمداخيل", desc: "صنّف نفقاتك اليومية (ضروريات، فواتير، صحة، تعليم...) وحدّد مصدر الدفع سواء من الرصيد الحالي أو من الحصالة." },
+          { icon: "📊", title: "إدارة الديون والسلف والأقساط", desc: "تابع الديون التي عليك والسلف المستحقة لك والأقساط الشهرية مع شريط تقدم ونسبة السداد وتبويبات للنشطة والمنتهية." },
+          { icon: "🎯", title: "الحصالة والأهداف وحاسبة الزكاة", desc: "اعزل مدخراتك لتحقيق أهدافك المالية، وخصّص زكاتك الشهرية أو المفتوحة بسجل منظم وحاسبة دائمة." },
+          { icon: "📈", title: "إحصائيات دقيقة وأرشيف شهري + PDF", desc: "رسوم بيانية لمسار الإنفاق وتوزيع الفئات، أرشفة تلقائية كل شهر، وتصدير كشف حساب PDF ونسخ احتياطي JSON." },
+          { icon: "🌍", title: "متوفر لأغلب دول العالم", desc: "يدعم العملات المحلية لمختلف الدول العربية والعالمية و3 لغات (العربية، الفرنسية، الإنجليزية) مع قفل حماية PIN." }
+        ],
+        featuresEn: [
+          { icon: "🛡️", title: "Safe Daily Spend Calculator", desc: "Automatically calculates how much you can safely spend per day based on remaining days in the month while reserving unpaid fixed bills." },
+          { icon: "🧾", title: "Expense & Extra Income Tracking", desc: "Categorize daily spending (essentials, bills, health, transport...) and choose whether to pay from your main balance or piggy bank." },
+          { icon: "📊", title: "Debts, Loans & Installments", desc: "Track money you owe, money owed to you, and monthly installments with clear progress bars and active/completed tabs." },
+          { icon: "🎯", title: "Piggy Bank, Goals & Zakat Calculator", desc: "Set aside savings for financial goals and manage monthly or open Zakat deductions with a dedicated log." },
+          { icon: "📈", title: "Analytics, Monthly Archive & PDF Export", desc: "Visual spending charts, automatic monthly archiving, PDF statement export, and full JSON backup & restore." },
+          { icon: "🌍", title: "Multi-Country, 3 Languages & PIN Lock", desc: "Supports local currencies worldwide, Arabic, French, and English interfaces, plus a 4-digit PIN security lock." }
+        ],
+        screenshots: [
+          { src: "assets/screenshots/1.jpg", title: "الشاشة الرئيسية والصرف الآمن اليومي", titleEn: "Home Dashboard & Safe Daily Spend", desc: "نظرة شاملة على الرصيد الحالي، المصاريف، الديون، السلف، مع حساب الصرف الآمن اليومي المقترح.", descEn: "Complete overview of current balance, expenses, debts, loans, and suggested safe daily spending." },
+          { src: "assets/screenshots/2.jpg", title: "تسجيل مصروف جديد بسهولة", titleEn: "Quick Expense Entry", desc: "اختر المبلغ والفئة (الضروريات، الفواتير، الصحة، المواصلات...) وحدد مصدر الدفع من الرصيد أو المدخرات.", descEn: "Enter amount, pick a category, and select payment source from balance or savings." },
+          { src: "assets/screenshots/3.jpg", title: "سجل المصاريف والبحث السريع", titleEn: "Expense History & Instant Search", desc: "استعرض جميع مصروفاتك وابحث بالعنوان أو الفئة أو فلتر حسب الرصيد والمدخرات.", descEn: "Browse all expenses, search by title or category, or filter by payment source." },
+          { src: "assets/screenshots/4.jpg", title: "إضافة مدخول إضافي", titleEn: "Add Extra Income", desc: "سجّل مصادر الدخل الإضافية ووجّهها مباشرة إلى الرصيد أو إلى الحصالة.", descEn: "Record extra income sources and route them directly to your balance or piggy bank." },
+          { src: "assets/screenshots/5.jpg", title: "الالتزامات الثابتة والأقساط (في الانتظار)", titleEn: "Pending Fixed Bills & Commitments", desc: "يحجز التطبيق مبالغ التزاماتك غير المدفوعة تلقائياً لضمان عدم المساس بها.", descEn: "Automatically reserves unpaid commitments so your safe daily budget stays accurate." },
+          { src: "assets/screenshots/6.jpg", title: "متابعة الأقساط المدفوعة والمتبقية", titleEn: "Installment Progress Tracking", desc: "شريط تقدم واضح يبيّن عدد الأشهر المدفوعة والمتبقية لكل التزام أو قسط.", descEn: "Clear progress bar showing paid and remaining months for every installment." },
+          { src: "assets/screenshots/7.jpg", title: "إدارة الديون التي عليك", titleEn: "Debts You Owe", desc: "تابع إجمالي ديونك النشطة والمنتهية وسجّل الدفعات الجزئية أو الكلية بضغطة زر.", descEn: "Track active and settled debts and log partial or full repayments effortlessly." },
+          { src: "assets/screenshots/8.jpg", title: "إدارة السلف المستحقة لك", titleEn: "Loans Owed to You", desc: "سجّل المبالغ التي أقرضتها للآخرين وتابع نسبة استرجاع كل سلفة بدقة.", descEn: "Keep track of money lent to others and monitor repayment percentages." },
+          { src: "assets/screenshots/9.jpg", title: "الحصالة وإدارة المدخرات", titleEn: "Piggy Bank & Savings", desc: "اعزل مدخراتك عن مصاريفك اليومية مع سجل كامل لحركات الإيداع والسحب.", descEn: "Separate your savings from daily spending with a complete deposit/withdrawal log." },
+          { src: "assets/screenshots/10.jpg", title: "الأهداف المالية الذكية", titleEn: "Smart Financial Goals", desc: "حدّد أهدافك المالية وتابع نسبة الإنجاز حتى تحقيق الهدف بالكامل.", descEn: "Set savings targets and monitor completion percentage until reached." },
+          { src: "assets/screenshots/11.jpg", title: "حاسبة الزكاة الشهرية والمفتوحة", titleEn: "Monthly & Open Zakat Calculator", desc: "خصّص مبلغ زكاة ثابت يُقتطع شهرياً من الراتب أو أخرج زكاة مفتوحة في أي يوم.", descEn: "Deduct a fixed monthly Zakat amount from salary or log open Zakat anytime." },
+          { src: "assets/screenshots/12.jpg", title: "سجل عمليات الزكاة", titleEn: "Zakat History Log", desc: "توثيق منظم لجميع مبالغ الزكاة المخرجة بالتاريخ والملاحظات.", descEn: "Organized record of all Zakat payments with dates and notes." },
+          { src: "assets/screenshots/13.jpg", title: "تقييم الأداء المالي وتوقع نهاية الشهر", titleEn: "Financial Performance & End-of-Month Forecast", desc: "تحليل ذكي لمتوسط الصرف اليومي وتوقع الرصيد المتبقي عند نهاية الشهرية.", descEn: "Smart daily spending average analysis and end-of-month balance projection." },
+          { src: "assets/screenshots/14.jpg", title: "مسار الإنفاق التراكمي", titleEn: "Cumulative Spending Curve", desc: "مخطط بياني يقارن إنفاقك الفعلي بسقف الميزانية يوماً بيوم.", descEn: "Visual chart comparing your actual cumulative spending against your budget ceiling." },
+          { src: "assets/screenshots/15.jpg", title: "توزيع المصاريف حسب الفئات", titleEn: "Category Breakdown Charts", desc: "رسوم دائرية واضحة توضّح نسبة الضروريات والكماليات ومصادر الدخل الإضافي.", descEn: "Clear pie charts showing essentials vs. extras and extra income breakdown." },
+          { src: "assets/screenshots/16.jpg", title: "سجل الشهريات والأرشيف", titleEn: "Monthly History & Archive", desc: "أرشفة تلقائية لكل شهر مع إمكانية استرجاع بيانات أخر شهر في أي وقت.", descEn: "Automatic monthly archiving with one-tap restoration of previous months." },
+          { src: "assets/screenshots/17.jpg", title: "إعدادات البلد والعملة والراتب", titleEn: "Country, Currency & Payday Settings", desc: "اختر بلدك وعملتك المحلية ويوم استلام الراتب ليتكيف التطبيق معك تلقائياً.", descEn: "Pick your country, local currency, and salary payday for automatic calibration." },
+          { src: "assets/screenshots/18.jpg", title: "لوحة التحكم في الأقسام والأرشيف", titleEn: "Modules & Archive Hub", desc: "وصول سريع لجميع الأهداف والديون والسلف وسجل الشهريات والجولة التعريفية.", descEn: "Quick navigation to goals, debts, loans, archives, and onboarding tour." },
+          { src: "assets/screenshots/19.jpg", title: "تصدير كشف حساب PDF والنسخ الاحتياطي", titleEn: "PDF Statement Export & JSON Backup", desc: "صدّر كشف حسابك الشهري بصيغة PDF أو احفظ نسخة احتياطية كاملة بصيغة JSON.", descEn: "Export clean PDF monthly statements or save full JSON backups locally." },
+          { src: "assets/screenshots/20.jpg", title: "دعم 3 لغات (العربية، الفرنسية، الإنجليزية)", titleEn: "3 Languages (Arabic, French, English)", desc: "واجهة متعددة اللغات تناسب جميع المستخدمين داخل الجزائر وخارجها.", descEn: "Multilingual UI built for users in Algeria and across the globe." },
+          { src: "assets/screenshots/21.jpg", title: "الأمان وقفل التطبيق برمز PIN", titleEn: "Security & 4-Digit PIN Lock", desc: "احمِ خصوصيتك برمز PIN من 4 أرقام مع تنبيه يومي لتسجيل مصروفاتك.", descEn: "Protect your financial privacy with a 4-digit PIN lock and daily reminders." }
+        ]
+      },
+      {
+        id: "coachi",
+        name: "كوتشي",
+        englishName: "Coachi",
+        tagline: "مدربك الرياضي الذكي لتنظيم التمارين ومتابعة التقدم",
+        taglineEn: "Your smart fitness coach for structured workouts and progress tracking",
+        shortDesc: "تطبيق لياقة بدنية متكامل لتوليد برامج التمارين المخصصة حسب مستواك، تتبع الأوزان والقياسات، وتنظيم روتينك التدريبي بدعم كامل للدول العربية.",
+        shortDescEn: "A complete fitness app to generate tailored workout programs based on your level, log weights and body progress, and structure your training routine.",
+        fullDesc: "رفيقك الرياضي الذكي لتصميم جداول تمارين مخصصة في النادي أو المنزل، تتبع التطور البدني والأوزان أسبوعاً بعد أسبوع، وتنظيم جلساتك التدريبية بواجهة عصرية.",
+        fullDescEn: "Your smart workout partner for building custom gym or home training plans, tracking weights and strength gains week after week, and staying consistent.",
+        category: "الرياضة واللياقة البدنية",
+        categoryEn: "Fitness & Workout",
+        status: "soon",
+        badge: "قريباً",
+        badgeEn: "Coming Soon",
+        icon: "assets/coachi_icon.png",
+        accentColor: "#0ea5e9",
+        apkUrl: "",
+        playStoreUrl: "",
+        appStoreUrl: "",
+        trialTitle: "🚀 التطبيق في المراحل النهائية قبل الإطلاق",
+        trialTitleEn: "🚀 In Final Stages Before Launch",
+        trialDesc: "نعمل على وضع اللمسات الأخيرة لتطبيق كوتشي. يمكنك تسجيل اهتمامك ليصلك رابط التحميل فور توفره.",
+        trialDescEn: "We are putting the finishing touches on Coachi. Register your interest below to get notified the moment it launches.",
+        trialBadge: "قريباً على الأندرويد",
+        trialBadgeEn: "Coming Soon on Android",
+        hasPricing: false,
+        features: [
+          { icon: "🏋️", title: "برامج تمارين مخصصة", desc: "خطط تدريبية ذكية تتكيف مع مستواك الرياضي وأهدافك سواء للتضخيم أو التنشيف أو اللياقة العامة." },
+          { icon: "📈", title: "سجل الأوزان والتطور البدني", desc: "تابع تقدمك في كل تمرين وسجّل أوزانك وتكراراتك لملاحظة تطور أدائك باستمرار." },
+          { icon: "⏱️", title: "تنظيم الجلسات وأوقات الراحة", desc: "واجهة عملية أثناء التمرين تساعدك على الالتزام بالجدول دون تشتت." },
+          { icon: "🌍", title: "مصمم للمستخدم العربي", desc: "واجهة عربية واضحة ومريحة مع دعم التخصيص الكامل لمختلف الدول العربية." }
+        ],
+        featuresEn: [
+          { icon: "🏋️", title: "Tailored Workout Programs", desc: "Smart training plans adapted to your fitness level and goals—bulking, cutting, or general fitness." },
+          { icon: "📈", title: "Weights & Progress Log", desc: "Track sets, reps, and weights for every exercise to visualize your strength gains over time." },
+          { icon: "⏱️", title: "Session & Rest Organization", desc: "Distraction-free workout interface designed to keep you focused during every session." },
+          { icon: "🌍", title: "Localized Multi-Country Experience", desc: "Clean interface supporting Arabic and international users with customizable settings." }
+        ],
+        screenshots: []
+      }
+    ];
+
+    let appsList = [];
+
+    function getScriptUrl() {
+      return (localStorage.getItem(STORAGE_SCRIPT_URL_KEY) || "").trim();
+    }
+
+    function getSessionPass() {
+      return sessionStorage.getItem(STORAGE_PASS_KEY) || "";
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 3800);
+    }
+
+    function initLogos() {
+      ["loginLogoImg", "navLogoImg"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.src = LOGO_PATH;
+          el.onerror = function() { this.onerror = null; this.src = DEFAULT_LOGO_SVG; };
+        }
+      });
+    }
+
+    function getFallbackIcon(name, color = "#10b981") {
+      const letter = (name || "F").trim().charAt(0).toUpperCase();
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120">
+        <rect width="120" height="120" rx="28" fill="${color}"/>
+        <text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="#fff" font-family="sans-serif" font-size="54" font-weight="bold">${letter}</text>
+      </svg>`;
+      return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+    }
+
+    function updateSyncBanner() {
+      const url = getScriptUrl();
+      const dot = document.getElementById("syncDot");
+      const text = document.getElementById("syncStatusText");
+      if (url) {
+        dot.classList.add("connected");
+        text.textContent = "متصل بـ Google Apps Script — أي تعديل تحفظه سيظهر تلقائياً في الموقع لجميع الزوار.";
+      } else {
+        dot.classList.remove("connected");
+        text.textContent = "الوضع المحلي: لم يتم ربط رابط Google Apps Script بعد (التعديلات محفوظة في متصفحك فقط).";
+      }
+    }
+
+    // Login Handler
+    document.getElementById("loginForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const pass = document.getElementById("loginPassword").value.trim();
+      const btn = document.getElementById("loginSubmitBtn");
+      const scriptUrl = getScriptUrl();
+
+      btn.disabled = true;
+      btn.textContent = "جاري التحقق...";
+
+      try {
+        if (scriptUrl) {
+          const res = await fetch(scriptUrl, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({ action: "login", password: pass })
+          });
+          const data = await res.json();
+          if (!data.ok) {
+            showToast(data.error || "كلمة المرور غير صحيحة");
+            btn.disabled = false;
+            btn.textContent = "🔐 تسجيل الدخول";
+            return;
+          }
+        } else {
+          const localCustomPass = localStorage.getItem("figano_local_admin_pass") || DEFAULT_LOCAL_PASS;
+          if (pass !== localCustomPass) {
+            showToast("كلمة المرور غير صحيحة (الافتراضية: figano2026)");
+            btn.disabled = false;
+            btn.textContent = "🔐 تسجيل الدخول";
+            return;
+          }
+        }
+
+        sessionStorage.setItem(STORAGE_PASS_KEY, pass);
+        openDashboard();
+      } catch (err) {
+        showToast("تعذر الاتصال بالسيرفر، تأكد من رابط Apps Script أو الإنترنت.");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "🔐 تسجيل الدخول";
+      }
+    });
+
+    document.getElementById("logoutBtn").addEventListener("click", () => {
+      sessionStorage.removeItem(STORAGE_PASS_KEY);
+      document.getElementById("dashboardView").style.display = "none";
+      document.getElementById("loginView").style.display = "flex";
+    });
+
+    async function openDashboard() {
+      document.getElementById("loginView").style.display = "none";
+      document.getElementById("dashboardView").style.display = "block";
+      document.getElementById("scriptUrlInput").value = getScriptUrl();
+      updateSyncBanner();
+      await loadInitialApps();
+      renderAdminApps();
+    }
+
+    async function loadInitialApps() {
+      const scriptUrl = getScriptUrl();
+      if (scriptUrl) {
+        try {
+          const res = await fetch(scriptUrl + "?action=getApps");
+          const data = await res.json();
+          if (data && Array.isArray(data.apps) && data.apps.length > 0) {
+            appsList = data.apps;
+            localStorage.setItem(STORAGE_APPS_KEY, JSON.stringify(appsList));
+            return;
+          }
+        } catch (e) {
+          console.warn("Cloud fetch fallback to local:", e);
+        }
+      }
+
+      try {
+        const cached = localStorage.getItem(STORAGE_APPS_KEY);
+        if (cached) {
+          const parsed = JSON.parse(cached);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            appsList = parsed;
+            return;
+          }
+        }
+      } catch (e) {}
+
+      appsList = JSON.parse(JSON.stringify(DEFAULT_APPS));
+      localStorage.setItem(STORAGE_APPS_KEY, JSON.stringify(appsList));
+    }
+
+    function switchTab(tabName) {
+      document.querySelectorAll(".tab-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.tab === tabName);
+      });
+      document.querySelectorAll(".tab-panel").forEach(p => {
+        p.classList.toggle("active", p.id === "tab-" + tabName);
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderAdminApps() {
+      document.getElementById("appsCountBadge").textContent = appsList.length;
+      const grid = document.getElementById("adminAppsGrid");
+
+      if (appsList.length === 0) {
+        grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:36px;background:var(--bg-card);border-radius:20px;border:1px solid var(--border-color);color:var(--text-muted);">لا توجد تطبيقات حالياً. اضغط على «إضافة تطبيق جديد».</div>`;
+        return;
+      }
+
+      grid.innerHTML = appsList.map((app, idx) => {
+        const isAvail = app.status === "available";
+        const fallback = getFallbackIcon(app.englishName || app.name, app.accentColor || "#10b981");
+        const featCount = (app.features || []).length;
+        const scrCount = (app.screenshots || []).length;
+        return `
+          <div class="admin-app-card">
+            <div>
+              <div class="app-head">
+                <img src="${app.icon || fallback}" alt="" onerror="this.onerror=null;this.src='${fallback}';" />
+                <div style="flex:1;min-width:0;">
+                  <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+                    <strong style="font-size:1.12rem;">${app.name} (${app.englishName || ''})</strong>
+                    <span class="badge ${isAvail ? 'badge-available' : 'badge-soon'}">
+                      ${isAvail ? 'متاح الآن' : 'قريباً'}
+                    </span>
+                  </div>
+                  <div style="font-size:0.82rem;color:var(--primary);margin-top:2px;">${app.category || ''}</div>
+                  <div style="font-size:0.78rem;color:var(--text-muted);margin-top:2px;">ID: <code>${app.id}</code> • ${featCount} ميزة • ${scrCount} صورة</div>
+                </div>
+              </div>
+              <p style="font-size:0.88rem;color:var(--text-muted);margin-top:12px;">${app.shortDesc || ''}</p>
+            </div>
+
+            <div class="card-footer-actions">
+              <button type="button" class="btn btn-primary btn-sm" onclick="editApp(${idx})">✏️ تعديل</button>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="toggleAppStatus(${idx})">🔄 تغيير الحالة</button>
+              <a href="app.html?id=${encodeURIComponent(app.id)}" target="_blank" class="btn btn-secondary btn-sm">👁️ معاينة</a>
+              <button type="button" class="btn btn-danger btn-sm" onclick="deleteApp(${idx})">🗑️ حذف</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    async function persistAppsToStorageAndCloud() {
+      localStorage.setItem(STORAGE_APPS_KEY, JSON.stringify(appsList));
+      const scriptUrl = getScriptUrl();
+      if (!scriptUrl) {
+        showToast("✅ تم الحفظ محلياً في المتصفح!");
+        return;
+      }
+
+      try {
+        showToast("☁️ جاري المزامنة مع Google Sheets...");
+        const res = await fetch(scriptUrl, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            action: "saveApps",
+            password: getSessionPass(),
+            apps: appsList
+          })
+        });
+        const data = await res.json();
+        if (data.ok) {
+          showToast("✅ تم حفظ ونشر التعديلات على الموقع بنجاح!");
+        } else {
+          showToast("⚠️ خطأ أثناء الحفظ السحابي: " + (data.error || "غير معروف"));
+        }
+      } catch (err) {
+        showToast("⚠️ تم الحفظ محلياً، لكن تعذر الاتصال بـ Google Apps Script.");
+      }
+    }
+
+    document.getElementById("saveAllCloudBtn").addEventListener("click", persistAppsToStorageAndCloud);
+
+    async function toggleAppStatus(idx) {
+      const app = appsList[idx];
+      if (!app) return;
+      if (app.status === "available") {
+        app.status = "soon";
+        app.badge = "قريباً";
+        app.badgeEn = "Coming Soon";
+      } else {
+        app.status = "available";
+        app.badge = "متاح الآن";
+        app.badgeEn = "Available Now";
+      }
+      renderAdminApps();
+      await persistAppsToStorageAndCloud();
+    }
+
+    async function deleteApp(idx) {
+      const app = appsList[idx];
+      if (!app) return;
+      if (!confirm(`هل أنت متأكد من حذف تطبيق "${app.name}"؟`)) return;
+      appsList.splice(idx, 1);
+      renderAdminApps();
+      await persistAppsToStorageAndCloud();
+    }
+
+    // Editor Helpers
+    function togglePricingFields() {
+      const checked = document.getElementById("f_hasPricing").checked;
+      document.getElementById("pricingFieldsWrap").style.display = checked ? "grid" : "none";
+    }
+
+    function updateIconPreview() {
+      const url = document.getElementById("f_icon").value.trim();
+      const name = document.getElementById("f_englishName").value || document.getElementById("f_name").value || "F";
+      const color = document.getElementById("f_accentColor").value || "#10b981";
+      const fallback = getFallbackIcon(name, color);
+      const img = document.getElementById("iconPreviewImg");
+      img.src = url || fallback;
+      img.onerror = function() { this.onerror = null; this.src = fallback; };
+    }
+
+    function addFeatureRow(data = {}) {
+      const container = document.getElementById("featuresRepeater");
+      const index = container.children.length + 1;
+      const div = document.createElement("div");
+      div.className = "repeater-item feature-row";
+      div.innerHTML = `
+        <div class="repeater-header">
+          <span>ميزة #${index}</span>
+          <button type="button" class="btn btn-danger btn-sm" onclick="this.closest('.feature-row').remove()">حذف</button>
+        </div>
+        <div class="grid-3">
+          <div class="field">
+            <label>الأيقونة (Emoji)</label>
+            <input type="text" class="feat-icon" value="${data.icon || '✨'}" />
+          </div>
+          <div class="field">
+            <label>عنوان الميزة (عربي)</label>
+            <input type="text" class="feat-title-ar" value="${escapeAttr(data.title || '')}" />
+          </div>
+          <div class="field">
+            <label>عنوان الميزة (إنجليزي)</label>
+            <input type="text" class="feat-title-en" value="${escapeAttr(data.titleEn || '')}" dir="ltr" />
+          </div>
+          <div class="field" style="grid-column: span 1;">
+            <label>وصف الميزة (عربي)</label>
+            <textarea rows="2" class="feat-desc-ar">${escapeHtml(data.desc || '')}</textarea>
+          </div>
+          <div class="field" style="grid-column: span 2;">
+            <label>وصف الميزة (إنجليزي)</label>
+            <textarea rows="2" class="feat-desc-en" dir="ltr">${escapeHtml(data.descEn || '')}</textarea>
+          </div>
+        </div>
+      `;
+      container.appendChild(div);
+    }
+
+    function addScreenshotRow(data = {}) {
+      const container = document.getElementById("screenshotsRepeater");
+      const index = container.children.length + 1;
+      const div = document.createElement("div");
+      div.className = "repeater-item screenshot-row";
+      const srcVal = data.src || "";
+      div.innerHTML = `
+        <div class="repeater-header">
+          <span>صورة #${index}</span>
+          <button type="button" class="btn btn-danger btn-sm" onclick="this.closest('.screenshot-row').remove()">حذف</button>
+        </div>
+        <div class="screenshot-preview-row">
+          <img class="screenshot-thumb-mini" src="${escapeAttr(srcVal)}" alt="" onerror="this.style.opacity='0.25'" />
+          <div class="field" style="flex: 1;">
+            <label>مسار أو رابط الصورة *</label>
+            <input type="text" class="scr-src" value="${escapeAttr(srcVal)}" placeholder="assets/screenshots/1.jpg أو https://..." dir="ltr" oninput="this.closest('.screenshot-row').querySelector('img').src=this.value" />
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label>عنوان الشاشة (عربي)</label>
+            <input type="text" class="scr-title-ar" value="${escapeAttr(data.title || '')}" />
+          </div>
+          <div class="field">
+            <label>عنوان الشاشة (إنجليزي)</label>
+            <input type="text" class="scr-title-en" value="${escapeAttr(data.titleEn || '')}" dir="ltr" />
+          </div>
+          <div class="field">
+            <label>وصف مختصر (عربي)</label>
+            <input type="text" class="scr-desc-ar" value="${escapeAttr(data.desc || '')}" />
+          </div>
+          <div class="field">
+            <label>وصف مختصر (إنجليزي)</label>
+            <input type="text" class="scr-desc-en" value="${escapeAttr(data.descEn || '')}" dir="ltr" />
+          </div>
+        </div>
+      `;
+      container.appendChild(div);
+    }
+
+    function batchAddScreenshots() {
+      const folder = prompt("أدخل مسار المجلد وبداية الاسم (مثال: assets/screenshots/):", "assets/screenshots/");
+      if (folder === null) return;
+      const countStr = prompt("كم عدد الصور المرقّمة (1.jpg, 2.jpg...)؟", "5");
+      const count = parseInt(countStr, 10);
+      if (!count || count < 1 || count > 50) return;
+      const ext = prompt("صيغة الصور (jpg أو png):", "jpg") || "jpg";
+      const startNum = document.querySelectorAll(".screenshot-row").length + 1;
+      for (let i = 0; i < count; i++) {
+        const num = startNum + i;
+        addScreenshotRow({
+          src: `${folder}${num}.${ext}`,
+          title: `شاشة رقم ${num}`,
+          titleEn: `Screen #${num}`
+        });
+      }
+    }
+
+    function escapeAttr(str) {
+      return String(str).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+
+    function startNewApp() {
+      document.getElementById("editIndex").value = "-1";
+      document.getElementById("editorHeading").textContent = "➕ إضافة تطبيق جديد";
+      document.getElementById("appEditorForm").reset();
+      document.getElementById("f_accentColor").value = "#10b981";
+      document.getElementById("f_hasPricing").checked = false;
+      togglePricingFields();
+      updateIconPreview();
+
+      document.getElementById("featuresRepeater").innerHTML = "";
+      addFeatureRow({ icon: "⚡", title: "واجهة سهلة وسريعة", titleEn: "Fast & Clean Interface", desc: "تصميم عصري مريح للاستخدام اليومي.", descEn: "Modern design built for effortless daily use." });
+      document.getElementById("screenshotsRepeater").innerHTML = "";
+      switchTab("editor");
+    }
+
+    function editApp(idx) {
+      const app = appsList[idx];
+      if (!app) return;
+
+      document.getElementById("editIndex").value = String(idx);
+      document.getElementById("editorHeading").textContent = `✏️ تعديل تطبيق: ${app.name}`;
+
+      document.getElementById("f_id").value = app.id || "";
+      document.getElementById("f_name").value = app.name || "";
+      document.getElementById("f_englishName").value = app.englishName || "";
+      document.getElementById("f_status").value = app.status || "available";
+      document.getElementById("f_category").value = app.category || "";
+      document.getElementById("f_categoryEn").value = app.categoryEn || "";
+      document.getElementById("f_badge").value = app.badge || "";
+      document.getElementById("f_badgeEn").value = app.badgeEn || "";
+      document.getElementById("f_accentColor").value = app.accentColor || "#10b981";
+      document.getElementById("f_icon").value = app.icon || "";
+
+      document.getElementById("f_tagline").value = app.tagline || "";
+      document.getElementById("f_taglineEn").value = app.taglineEn || "";
+      document.getElementById("f_shortDesc").value = app.shortDesc || "";
+      document.getElementById("f_shortDescEn").value = app.shortDescEn || "";
+      document.getElementById("f_fullDesc").value = app.fullDesc || "";
+      document.getElementById("f_fullDescEn").value = app.fullDescEn || "";
+
+      document.getElementById("f_apkUrl").value = app.apkUrl || "";
+      document.getElementById("f_playStoreUrl").value = app.playStoreUrl || "";
+      document.getElementById("f_appStoreUrl").value = app.appStoreUrl || "";
+
+      document.getElementById("f_trialTitle").value = app.trialTitle || "";
+      document.getElementById("f_trialTitleEn").value = app.trialTitleEn || "";
+      document.getElementById("f_trialDesc").value = app.trialDesc || "";
+      document.getElementById("f_trialDescEn").value = app.trialDescEn || "";
+      document.getElementById("f_trialBadge").value = app.trialBadge || "";
+      document.getElementById("f_trialBadgeEn").value = app.trialBadgeEn || "";
+
+      document.getElementById("f_hasPricing").checked = Boolean(app.hasPricing);
+      document.getElementById("f_priceAlgeria").value = app.priceAlgeria || "1000";
+      document.getElementById("f_currencyAlgeria").value = app.currencyAlgeria || "دج";
+      document.getElementById("f_currencyAlgeriaEn").value = app.currencyAlgeriaEn || "DZD";
+      document.getElementById("f_priceInternational").value = app.priceInternational || "$5";
+      document.getElementById("f_currencyInternational").value = app.currencyInternational || "دولار";
+      document.getElementById("f_currencyInternationalEn").value = app.currencyInternationalEn || "USD";
+      togglePricingFields();
+      updateIconPreview();
+
+      // Merge Arabic & English features
+      const featContainer = document.getElementById("featuresRepeater");
+      featContainer.innerHTML = "";
+      const fAr = Array.isArray(app.features) ? app.features : [];
+      const fEn = Array.isArray(app.featuresEn) ? app.featuresEn : [];
+      const maxF = Math.max(fAr.length, fEn.length);
+      for (let i = 0; i < maxF; i++) {
+        addFeatureRow({
+          icon: (fAr[i] && fAr[i].icon) || (fEn[i] && fEn[i].icon) || "✨",
+          title: (fAr[i] && fAr[i].title) || "",
+          desc: (fAr[i] && fAr[i].desc) || "",
+          titleEn: (fEn[i] && fEn[i].title) || "",
+          descEn: (fEn[i] && fEn[i].desc) || ""
+        });
+      }
+
+      const scrContainer = document.getElementById("screenshotsRepeater");
+      scrContainer.innerHTML = "";
+      (app.screenshots || []).forEach(s => addScreenshotRow(s));
+
+      switchTab("editor");
+    }
+
+    document.getElementById("appEditorForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const editIdx = parseInt(document.getElementById("editIndex").value, 10);
+
+      const cleanId = document.getElementById("f_id").value.trim().toLowerCase().replace(/[^a-z0-9_-]/g, "_");
+      if (!cleanId) {
+        showToast("يرجى إدخال معرّف ID صالح بالإنجليزية.");
+        return;
+      }
+
+      const featuresAr = [];
+      const featuresEn = [];
+      document.querySelectorAll(".feature-row").forEach(row => {
+        const icon = row.querySelector(".feat-icon").value.trim() || "✨";
+        const title = row.querySelector(".feat-title-ar").value.trim();
+        const desc = row.querySelector(".feat-desc-ar").value.trim();
+        const titleEn = row.querySelector(".feat-title-en").value.trim();
+        const descEn = row.querySelector(".feat-desc-en").value.trim();
+        if (title || titleEn) {
+          featuresAr.push({ icon, title: title || titleEn, desc: desc || descEn });
+          featuresEn.push({ icon, title: titleEn || title, desc: descEn || desc });
+        }
+      });
+
+      const screenshots = [];
+      document.querySelectorAll(".screenshot-row").forEach(row => {
+        const src = row.querySelector(".scr-src").value.trim();
+        if (src) {
+          screenshots.push({
+            src,
+            title: row.querySelector(".scr-title-ar").value.trim(),
+            titleEn: row.querySelector(".scr-title-en").value.trim(),
+            desc: row.querySelector(".scr-desc-ar").value.trim(),
+            descEn: row.querySelector(".scr-desc-en").value.trim()
+          });
+        }
+      });
+
+      const status = document.getElementById("f_status").value;
+      const appObj = {
+        id: cleanId,
+        name: document.getElementById("f_name").value.trim(),
+        englishName: document.getElementById("f_englishName").value.trim(),
+        tagline: document.getElementById("f_tagline").value.trim(),
+        taglineEn: document.getElementById("f_taglineEn").value.trim(),
+        shortDesc: document.getElementById("f_shortDesc").value.trim(),
+        shortDescEn: document.getElementById("f_shortDescEn").value.trim(),
+        fullDesc: document.getElementById("f_fullDesc").value.trim() || document.getElementById("f_shortDesc").value.trim(),
+        fullDescEn: document.getElementById("f_fullDescEn").value.trim() || document.getElementById("f_shortDescEn").value.trim(),
+        category: document.getElementById("f_category").value.trim(),
+        categoryEn: document.getElementById("f_categoryEn").value.trim(),
+        status,
+        badge: document.getElementById("f_badge").value.trim() || (status === "available" ? "متاح الآن" : "قريباً"),
+        badgeEn: document.getElementById("f_badgeEn").value.trim() || (status === "available" ? "Available Now" : "Coming Soon"),
+        icon: document.getElementById("f_icon").value.trim(),
+        accentColor: document.getElementById("f_accentColor").value.trim() || "#10b981",
+        apkUrl: document.getElementById("f_apkUrl").value.trim(),
+        playStoreUrl: document.getElementById("f_playStoreUrl").value.trim(),
+        appStoreUrl: document.getElementById("f_appStoreUrl").value.trim(),
+        trialTitle: document.getElementById("f_trialTitle").value.trim(),
+        trialTitleEn: document.getElementById("f_trialTitleEn").value.trim(),
+        trialDesc: document.getElementById("f_trialDesc").value.trim(),
+        trialDescEn: document.getElementById("f_trialDescEn").value.trim(),
+        trialBadge: document.getElementById("f_trialBadge").value.trim(),
+        trialBadgeEn: document.getElementById("f_trialBadgeEn").value.trim(),
+        hasPricing: document.getElementById("f_hasPricing").checked,
+        priceAlgeria: document.getElementById("f_priceAlgeria").value.trim(),
+        currencyAlgeria: document.getElementById("f_currencyAlgeria").value.trim(),
+        currencyAlgeriaEn: document.getElementById("f_currencyAlgeriaEn").value.trim(),
+        priceInternational: document.getElementById("f_priceInternational").value.trim(),
+        currencyInternational: document.getElementById("f_currencyInternational").value.trim(),
+        currencyInternationalEn: document.getElementById("f_currencyInternationalEn").value.trim(),
+        features: featuresAr,
+        featuresEn: featuresEn,
+        screenshots
+      };
+
+      if (editIdx >= 0 && editIdx < appsList.length) {
+        appsList[editIdx] = appObj;
+      } else {
+        appsList.push(appObj);
+      }
+
+      renderAdminApps();
+      switchTab("apps");
+      await persistAppsToStorageAndCloud();
+    });
+
+    // Cloud & Settings Actions
+    async function saveScriptUrl() {
+      const url = document.getElementById("scriptUrlInput").value.trim();
+      localStorage.setItem(STORAGE_SCRIPT_URL_KEY, url);
+      updateSyncBanner();
+      if (!url) {
+        showToast("تم مسح رابط السحابة والعودة للوضع المحلي.");
+        return;
+      }
+      try {
+        const res = await fetch(url + "?action=getApps");
+        const data = await res.json();
+        if (data && data.ok) {
+          showToast("✅ تم الاتصال بنجاح بـ Google Apps Script!");
+        } else {
+          showToast("⚠️ استجاب الرابط لكن بصيغة غير متوقعة.");
+        }
+      } catch (e) {
+        showToast("⚠️ تعذر الاتصال بالرابط. تأكد من صلاحية الوصول (Anyone).");
+      }
+    }
+
+    async function pullFromCloud() {
+      const url = getScriptUrl();
+      if (!url) {
+        showToast("يرجى إدخال رابط Google Apps Script أولاً.");
+        return;
+      }
+      try {
+        const res = await fetch(url + "?action=getApps");
+        const data = await res.json();
+        if (data && Array.isArray(data.apps) && data.apps.length > 0) {
+          appsList = data.apps;
+          localStorage.setItem(STORAGE_APPS_KEY, JSON.stringify(appsList));
+          renderAdminApps();
+          showToast("✅ تم جلب أحدث قائمة تطبيقات من السحابة!");
+        } else {
+          showToast("السحابة فارغة حالياً. اضغط على «رفع القائمة الحالية إلى السحابة» لتهيئتها.");
+        }
+      } catch (e) {
+        showToast("حدث خطأ أثناء الجلب من السحابة.");
+      }
+    }
+
+    async function pushToCloud() {
+      await persistAppsToStorageAndCloud();
+    }
+
+    async function changeAdminPassword() {
+      const oldP = document.getElementById("oldPassInput").value.trim();
+      const newP = document.getElementById("newPassInput").value.trim();
+      if (!oldP || newP.length < 4) {
+        showToast("أدخل كلمة المرور الحالية وكلمة مرور جديدة من 4 أحرف على الأقل.");
+        return;
+      }
+      const url = getScriptUrl();
+      if (url) {
+        try {
+          const res = await fetch(url, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({
+              action: "changePassword",
+              currentPassword: oldP,
+              newPassword: newP
+            })
+          });
+          const data = await res.json();
+          if (data.ok) {
+            sessionStorage.setItem(STORAGE_PASS_KEY, newP);
+            document.getElementById("oldPassInput").value = "";
+            document.getElementById("newPassInput").value = "";
+            showToast("✅ تم تحديث كلمة المرور في السحابة بنجاح!");
+          } else {
+            showToast("⚠️ " + (data.error || "فشل تحديث كلمة المرور"));
+          }
+        } catch (e) {
+          showToast("تعذر الاتصال بالسيرفر.");
+        }
+      } else {
+        const curLocal = localStorage.getItem("figano_local_admin_pass") || DEFAULT_LOCAL_PASS;
+        if (oldP !== curLocal) {
+          showToast("كلمة المرور الحالية غير صحيحة.");
+          return;
+        }
+        localStorage.setItem("figano_local_admin_pass", newP);
+        sessionStorage.setItem(STORAGE_PASS_KEY, newP);
+        document.getElementById("oldPassInput").value = "";
+        document.getElementById("newPassInput").value = "";
+        showToast("✅ تم تحديث كلمة المرور المحلية بنجاح!");
+      }
+    }
+
+    function exportJsonBackup() {
+      const blob = new Blob([JSON.stringify(appsList, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `figano_apps_backup_${new Date().toISOString().slice(0,10)}.json`;
+      a.click();
+    }
+
+    function importJsonBackup(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = async (e) => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (!Array.isArray(parsed)) throw new Error("Invalid format");
+          appsList = parsed;
+          renderAdminApps();
+          await persistAppsToStorageAndCloud();
+          showToast("✅ تم استيراد النسخة الاحتياطية بنجاح!");
+        } catch (err) {
+          showToast("⚠️ ملف JSON غير صالح.");
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function generateDefaultAppsSnippet() {
+      const code = "const DEFAULT_APPS = " + JSON.stringify(appsList, null, 2) + ";";
+      document.getElementById("generatedCodeBox").textContent = code;
+      document.getElementById("codeSnippetContainer").style.display = "block";
+      navigator.clipboard?.writeText(code).then(() => {
+        showToast("📋 تم توليد الكود ونسخه إلى الحافظة!");
+      }).catch(() => {});
+    }
+
+    async function resetToFactoryDefaults() {
+      if (!confirm("هل تريد استعادة البيانات الافتراضية لتطبيقي كرني وكوتشي؟")) return;
+      appsList = JSON.parse(JSON.stringify(DEFAULT_APPS));
+      renderAdminApps();
+      await persistAppsToStorageAndCloud();
+    }
+
+    // Init
+    initLogos();
+    if (getSessionPass()) {
+      openDashboard();
+    }
+  </script>
+</body>
+</html>

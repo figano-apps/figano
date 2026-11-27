@@ -1,0 +1,1442 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Figano Apps | تطبيقات ذكية لتبسيط حياتك اليومية</title>
+  <meta name="description" content="الموقع الرسمي لـ Figano Apps — اكتشف وحمّل أحدث تطبيقاتنا الذكية لإدارة الراتب والمصاريف واللياقة البدنية والمزيد." />
+  <link id="siteFavicon" rel="icon" type="image/png" href="assets/figano_logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #10b981;
+      --primary-hover: #059669;
+      --primary-dark: #044e54;
+      --gradient-brand: linear-gradient(135deg, #10b981 0%, #059669 48%, #044e54 100%);
+      --bg-page: #091314;
+      --bg-card: #102022;
+      --bg-subtle: #152b2e;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border-color: #1e3a3d;
+      --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.25);
+      --shadow-md: 0 12px 30px rgba(0, 0, 0, 0.35);
+      --shadow-lg: 0 22px 50px rgba(0, 0, 0, 0.5);
+      --radius-lg: 24px;
+      --radius-md: 15px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      color-scheme: dark;
+    }
+
+    body {
+      font-family: 'Readex Pro', sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(14px);
+      background: rgba(16, 32, 34, 0.88);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 76px;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text-main);
+    }
+
+    /* شعار الموقع (Logo Container) */
+    .brand-logo {
+      width: 46px;
+      height: 46px;
+      border-radius: 13px;
+      background: var(--gradient-brand);
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 6px 18px rgba(16, 185, 129, 0.3);
+      flex-shrink: 0;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .brand-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .brand-name {
+      font-size: 1.28rem;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+      direction: ltr;
+    }
+
+    .brand-name span {
+      color: var(--primary);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .lang-btn {
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      border: 1px solid var(--border-color);
+      padding: 9px 14px;
+      border-radius: 12px;
+      font-family: 'Readex Pro', sans-serif;
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .lang-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .nav-cta {
+      background: var(--gradient-brand);
+      color: #fff;
+      text-decoration: none;
+      padding: 10px 18px;
+      border-radius: 13px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      box-shadow: 0 6px 16px rgba(5, 150, 105, 0.28);
+      transition: transform 0.2s;
+      white-space: nowrap;
+    }
+
+    .nav-cta:hover {
+      transform: translateY(-2px);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 72px 0 60px;
+      position: relative;
+      text-align: center;
+    }
+
+    .hero-glow {
+      position: absolute;
+      top: -60px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(680px, 92vw);
+      height: 280px;
+      background: radial-gradient(circle, rgba(16, 185, 129, 0.16) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      color: var(--primary);
+      padding: 7px 18px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 22px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4.4vw, 3.2rem);
+      font-weight: 700;
+      line-height: 1.25;
+      max-width: 800px;
+      margin: 0 auto 18px;
+    }
+
+    .hero h1 span {
+      background: var(--gradient-brand);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      font-size: 1.08rem;
+      color: var(--text-muted);
+      max-width: 650px;
+      margin: 0 auto 32px;
+    }
+
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 44px;
+    }
+
+    .btn-primary {
+      background: var(--gradient-brand);
+      color: #fff;
+      text-decoration: none;
+      padding: 14px 28px;
+      border-radius: 14px;
+      font-weight: 700;
+      font-size: 1rem;
+      box-shadow: 0 10px 24px rgba(5, 150, 105, 0.32);
+      transition: transform 0.2s, box-shadow 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 30px rgba(5, 150, 105, 0.42);
+    }
+
+    .btn-secondary {
+      background: var(--bg-card);
+      color: var(--text-main);
+      border: 1px solid var(--border-color);
+      text-decoration: none;
+      padding: 14px 26px;
+      border-radius: 14px;
+      font-weight: 600;
+      font-size: 1rem;
+      transition: transform 0.2s, border-color 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-secondary:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 210px));
+      justify-content: center;
+      gap: 16px;
+    }
+
+    .stat-pill {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 18px;
+      padding: 16px 14px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .stat-pill strong {
+      display: block;
+      font-size: 1.35rem;
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .stat-pill span {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* Section */
+    .section {
+      padding: 64px 0;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 660px;
+      margin: 0 auto 38px;
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.65rem, 3vw, 2.3rem);
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      font-size: 1rem;
+    }
+
+    /* Filter & Search Bar */
+    .apps-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 28px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      padding: 14px 18px;
+      border-radius: 18px;
+    }
+
+    .filter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-btn {
+      background: var(--bg-subtle);
+      color: var(--text-muted);
+      border: 1px solid var(--border-color);
+      padding: 8px 16px;
+      border-radius: 11px;
+      font-family: 'Readex Pro', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .search-box {
+      position: relative;
+      min-width: 240px;
+      flex: 1;
+      max-width: 320px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 11px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-page);
+      color: var(--text-main);
+      font-family: 'Readex Pro', sans-serif;
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    .search-box input:focus {
+      border-color: var(--primary);
+    }
+
+    /* Apps Grid */
+    .apps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+      gap: 24px;
+    }
+
+    .app-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .app-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--primary);
+      box-shadow: var(--shadow-md);
+    }
+
+    .app-card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .app-icon-wrap {
+      width: 74px;
+      height: 74px;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.35);
+      border: 1px solid var(--border-color);
+      flex-shrink: 0;
+      background: var(--bg-subtle);
+    }
+
+    .app-icon-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .app-status-badge {
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .status-available {
+      background: rgba(16, 185, 129, 0.15);
+      color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+    }
+
+    .status-soon {
+      background: rgba(245, 158, 11, 0.15);
+      color: #fbbf24;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+    }
+
+    .app-category {
+      font-size: 0.8rem;
+      color: var(--primary);
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .app-title {
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .app-title small {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .app-desc {
+      font-size: 0.93rem;
+      color: var(--text-muted);
+      margin-bottom: 22px;
+    }
+
+    .app-card-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: auto;
+    }
+
+    .card-btn-main {
+      background: var(--gradient-brand);
+      color: #fff;
+      text-decoration: none;
+      padding: 11px 14px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      text-align: center;
+      transition: transform 0.2s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .card-btn-main:hover {
+      transform: translateY(-2px);
+    }
+
+    .card-btn-main.soon-btn {
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      border: 1px solid var(--border-color);
+    }
+
+    .card-btn-outline {
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      border: 1px solid var(--border-color);
+      text-decoration: none;
+      padding: 11px 14px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-align: center;
+      transition: border-color 0.2s, color 0.2s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .card-btn-outline:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* Why Figano Apps */
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+      gap: 20px;
+    }
+
+    .value-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .value-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: var(--bg-subtle);
+      color: var(--primary);
+      display: grid;
+      place-items: center;
+      font-size: 1.45rem;
+      margin-bottom: 14px;
+    }
+
+    .value-card h3 {
+      font-size: 1.08rem;
+      margin-bottom: 6px;
+    }
+
+    .value-card p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    /* Contact Box */
+    .contact-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 28px;
+      padding: 38px 30px;
+      box-shadow: var(--shadow-lg);
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .contact-form {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+
+    .form-group label {
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border-color);
+      background: var(--bg-page);
+      color: var(--text-main);
+      font-family: 'Readex Pro', sans-serif;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--primary);
+    }
+
+    .wa-btn {
+      grid-column: 1 / -1;
+      background: #25d366;
+      color: #fff;
+      border: none;
+      padding: 15px 22px;
+      border-radius: 14px;
+      font-family: 'Readex Pro', sans-serif;
+      font-size: 1.02rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      box-shadow: 0 10px 22px rgba(37, 211, 102, 0.28);
+      transition: transform 0.2s, background 0.2s;
+    }
+
+    .wa-btn:hover {
+      background: #1ebe5d;
+      transform: translateY(-2px);
+    }
+
+    /* Footer & Privacy Modal */
+    footer {
+      border-top: 1px solid var(--border-color);
+      padding: 36px 20px;
+      margin-top: 40px;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 18px;
+    }
+
+    .footer-links a,
+    .footer-links button {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-family: 'Readex Pro', sans-serif;
+      font-size: 0.9rem;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .footer-links a:hover,
+    .footer-links button:hover {
+      color: var(--primary);
+    }
+
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.82);
+      z-index: 999;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 24px;
+      padding: 28px;
+      max-width: 620px;
+      width: 100%;
+      max-height: 85vh;
+      overflow-y: auto;
+      position: relative;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 18px;
+      inset-inline-end: 18px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--border-color);
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+
+    @media (max-width: 760px) {
+      .nav-links {
+        display: none;
+      }
+      .nav-cta {
+        display: none;
+      }
+      .hero-stats {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+      }
+      .contact-form {
+        grid-template-columns: 1fr;
+      }
+      .search-box {
+        max-width: 100%;
+        width: 100%;
+      }
+      .footer-inner {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+
+    @media (max-width: 440px) {
+      .app-card-actions {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#" class="brand">
+        <!-- شعار الموقع: يقرأ من assets/figano_logo.png تلقائياً -->
+        <div class="brand-logo" aria-hidden="true">
+          <img id="navbarLogoImg" src="assets/figano_logo.png" alt="Figano Apps Logo" />
+        </div>
+        <div class="brand-name">Figano <span>Apps</span></div>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#apps" id="navApps">التطبيقات</a>
+        <a href="#about" id="navAbout">لماذا Figano Apps؟</a>
+        <a href="#contact" id="navContact">تواصل معنا</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" id="langToggleBtn" class="lang-btn" title="Switch Language">EN</button>
+        <a href="#apps" class="nav-cta" id="navCtaBtn">تصفح التطبيقات</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-glow"></div>
+    <div class="container">
+      <div class="hero-badge" id="heroBadge">✨ استوديو تطوير التطبيقات الذكية</div>
+      <h1 id="heroTitle">تطبيقات عملية من <span>Figano Apps</span> لتسهيل حياتك اليومية</h1>
+      <p id="heroSubtitle">
+        نصمّم ونطوّر تطبيقات موبايل عصرية تجمع بين البساطة، الأداء السريع، والفائدة العملية في الإدارة المالية، اللياقة البدنية، والإنتاجية اليومية.
+      </p>
+
+      <div class="hero-actions">
+        <a href="#apps" class="btn-primary" id="heroExploreBtn">📲 استكشف تطبيقاتنا</a>
+        <a href="#contact" class="btn-secondary" id="heroContactBtn">💬 تواصل أو اقترح فكرة</a>
+      </div>
+
+      <div class="hero-stats">
+        <div class="stat-pill">
+          <strong id="totalAppsCount">2+</strong>
+          <span id="statAppsLabel">تطبيقات ومشاريع</span>
+        </div>
+        <div class="stat-pill">
+          <strong id="statLangVal">AR / EN</strong>
+          <span id="statLangLabel">دعم متعدد اللغات</span>
+        </div>
+        <div class="stat-pill">
+          <strong>24/7</strong>
+          <span id="statSupportLabel">دعم وتحديثات مستمرة</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Apps Catalog Section -->
+  <section class="section" id="apps">
+    <div class="container">
+      <div class="section-header">
+        <h2 id="appsSectionTitle">تطبيقات Figano Apps</h2>
+        <p id="appsSectionDesc">حمّل تطبيقاتنا المتاحة مباشرة أو تعرّف على المشاريع القادمة قريباً.</p>
+      </div>
+
+      <div class="apps-toolbar">
+        <div class="filter-tabs">
+          <button type="button" class="filter-btn active" data-filter="all" id="filterAll">الكل</button>
+          <button type="button" class="filter-btn" data-filter="available" id="filterAvailable">متاح للتحميل</button>
+          <button type="button" class="filter-btn" data-filter="soon" id="filterSoon">قريباً</button>
+        </div>
+
+        <div class="search-box">
+          <input type="search" id="appSearchInput" placeholder="ابحث عن تطبيق..." aria-label="Search apps" />
+        </div>
+      </div>
+
+      <div class="apps-grid" id="appsGrid"></div>
+    </div>
+  </section>
+
+  <!-- Why Figano Apps -->
+  <section class="section" id="about">
+    <div class="container">
+      <div class="section-header">
+        <h2 id="aboutSectionTitle">ما الذي يميّز تطبيقاتنا؟</h2>
+        <p id="aboutSectionDesc">نركّز في كل تطبيق نطلقه على حل مشكلة حقيقية بأبسط تجربة مستخدم ممكنة.</p>
+      </div>
+
+      <div class="values-grid" id="valuesGrid"></div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section class="section" id="contact">
+    <div class="container">
+      <div class="section-header">
+        <h2 id="contactSectionTitle">تواصل مع Figano Apps</h2>
+        <p id="contactSectionDesc">هل لديك استفسار حول أحد تطبيقاتنا، طلب تفعيل، أو اقتراح لتطبيق جديد؟ راسلنا مباشرة عبر واتساب.</p>
+      </div>
+
+      <div class="contact-box">
+        <form id="contactForm" class="contact-form">
+          <div class="form-group">
+            <label for="senderName" id="labelSenderName">الاسم *</label>
+            <input type="text" id="senderName" required placeholder="اكتب اسمك الكريم" />
+          </div>
+
+          <div class="form-group">
+            <label for="topic" id="labelTopic">الموضوع *</label>
+            <select id="topic"></select>
+          </div>
+
+          <div class="form-group full">
+            <label for="messageText" id="labelMessage">رسالتك *</label>
+            <textarea id="messageText" rows="3" required placeholder="اكتب رسالتك هنا..."></textarea>
+          </div>
+
+          <button type="submit" class="wa-btn" id="waSendBtn">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+            </svg>
+            <span id="waSendText">إرسال عبر واتساب</span>
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-inner">
+      <p id="footerCopyright">جميع الحقوق محفوظة © 2026 <strong dir="ltr">Figano Apps</strong></p>
+      <div class="footer-links">
+        <a href="#apps" id="footerApps">التطبيقات</a>
+        <button type="button" id="footerPrivacy" onclick="openPrivacyModal()">سياسة الخصوصية</button>
+        <a href="#contact" id="footerSupport">الدعم الفني</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Privacy Policy Modal -->
+  <div class="modal-backdrop" id="privacyModal" onclick="if(event.target===this) closePrivacyModal()">
+    <div class="modal-card">
+      <button type="button" class="modal-close" onclick="closePrivacyModal()" aria-label="Close">×</button>
+      <h3 id="privacyTitle" style="margin-bottom: 12px; color: var(--primary);">سياسة الخصوصية — Figano Apps</h3>
+      <p id="privacyIntro" style="color: var(--text-muted); font-size: 0.93rem; margin-bottom: 10px;"></p>
+      <ul id="privacyList" style="color: var(--text-muted); font-size: 0.9rem; padding-inline-start: 18px; display: flex; flex-direction: column; gap: 8px;"></ul>
+    </div>
+  </div>
+
+  <script>
+
+    // =========================================================================
+    // ⚙️ إعدادات موقع Figano Apps (التحكم باللوغو والروابط)
+    // =========================================================================
+    const FIGANO_CONFIG = {
+      brandName: "Figano Apps",
+      logoUrl: "assets/figano_logo.png", // ضع صورة اللوغو بهذا الاسم داخل مجلد assets أو غيّر المسار هنا
+      whatsappNumber: "213540235641",
+      appsScriptUrl: "https://script.google.com/macros/s/AKfycbxYLGvbCygYlHu_yu0Jn3rxlJ_K1oyJY5BS54ccY9UgK6-3BUHWqo3C-Dxl-ALbWuy_/exec" // رابط Google Apps Script عند ربط لوحة التحكم
+    };
+
+    const DEFAULT_LOGO_SVG_DATA = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(
+      `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+        <defs>
+          <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#10b981"/>
+            <stop offset="100%" stop-color="#044e54"/>
+          </linearGradient>
+        </defs>
+        <rect width="64" height="64" rx="16" fill="url(#g)"/>
+        <path d="M20 15h24v7.5H28.5v6.5h12.5v7.5H28.5V49H20V15z" fill="#ffffff"/>
+        <circle cx="45" cy="45" r="4" fill="#a7f3d0"/>
+      </svg>`
+    );
+
+    function applyBrandLogo() {
+      const logoImg = document.getElementById("navbarLogoImg");
+      const favicon = document.getElementById("siteFavicon");
+      if (logoImg) {
+        logoImg.src = FIGANO_CONFIG.logoUrl || DEFAULT_LOGO_SVG_DATA;
+        logoImg.onerror = function () {
+          this.onerror = null;
+          this.src = DEFAULT_LOGO_SVG_DATA;
+        };
+      }
+      if (favicon && FIGANO_CONFIG.logoUrl) {
+        const testImg = new Image();
+        testImg.onload = () => { favicon.href = FIGANO_CONFIG.logoUrl; };
+        testImg.onerror = () => { favicon.href = DEFAULT_LOGO_SVG_DATA; };
+        testImg.src = FIGANO_CONFIG.logoUrl;
+      }
+    }
+
+    function getCurrentLang() {
+      return localStorage.getItem("figano_lang") === "en" ? "en" : "ar";
+    }
+
+    function setCurrentLang(lang) {
+      localStorage.setItem("figano_lang", lang === "en" ? "en" : "ar");
+    }
+
+    const DEFAULT_APPS = [
+      {
+        id: "karni",
+        name: "كرني",
+        englishName: "Karni",
+        tagline: "رفيقك الذكي لإدارة الراتب والمصاريف والديون",
+        taglineEn: "Your smart companion for salary, expense, and debt management",
+        shortDesc: "تطبيقك المالي المتكامل لتنظيم الراتب الشهري، حساب الصرف الآمن اليومي، تتبع المصاريف والالتزامات، جدولة الديون والسلف، وتحقيق أهداف الادخار.",
+        shortDescEn: "An all-in-one personal finance app to organize your monthly salary, calculate safe daily spending, track expenses & bills, manage debts, and reach savings goals.",
+        fullDesc: "تطبيقك المالي المتكامل لتنظيم الراتب الشهري، حساب الصرف الآمن اليومي، تتبع المصاريف والالتزامات، جدولة الديون والسلف، وتحقيق أهداف الادخار بواجهة سهلة وواضحة.",
+        fullDescEn: "An all-in-one personal finance app to organize your monthly salary, calculate your Safe Daily Spend, track daily expenses and fixed commitments, manage debts & loans, and hit your savings goals.",
+        category: "المالية وإدارة الراتب",
+        categoryEn: "Finance & Salary Budgeting",
+        status: "available",
+        badge: "متاح الآن • 48 ساعة مجاناً",
+        badgeEn: "Available Now • 48h Free Trial",
+        icon: "assets/karni_icon.png",
+        accentColor: "#10b981",
+        apkUrl: "https://t.me/karni_karni_karni/11",
+        playStoreUrl: "",
+        appStoreUrl: "",
+        trialTitle: "🎁 فترة تجريبية مجانية لمدة 48 ساعة",
+        trialTitleEn: "🎁 48-Hour Full Free Trial",
+        trialDesc: "استمتع بجميع مميزات تطبيق كرني كاملةً مجاناً فور تثبيت التطبيق قبل تفعيل الاشتراك.",
+        trialDescEn: "Explore every feature of Karni completely free for 48 hours right after installation before activating your lifetime license.",
+        trialBadge: "48 ساعة مجاناً • كل المزايا",
+        trialBadgeEn: "48h Free • All Features",
+        hasPricing: true,
+        priceAlgeria: "1000",
+        currencyAlgeria: "دج",
+        currencyAlgeriaEn: "DZD",
+        priceInternational: "$5",
+        currencyInternational: "دولار",
+        currencyInternationalEn: "USD",
+        features: [
+          { icon: "🛡️", title: "حساب «الصرف الآمن اليومي»", desc: "يحسب لك المبلغ الآمن للصرف يومياً بناءً على الأيام المتبقية في الشهر، مع حجز مبالغ التزاماتك الثابتة تلقائياً." },
+          { icon: "🧾", title: "تتبع المصاريف والمداخيل", desc: "صنّف نفقاتك اليومية (ضروريات، فواتير، صحة، تعليم...) وحدّد مصدر الدفع سواء من الرصيد الحالي أو من الحصالة." },
+          { icon: "📊", title: "إدارة الديون والسلف والأقساط", desc: "تابع الديون التي عليك والسلف المستحقة لك والأقساط الشهرية مع شريط تقدم ونسبة السداد وتبويبات للنشطة والمنتهية." },
+          { icon: "🎯", title: "الحصالة والأهداف وحاسبة الزكاة", desc: "اعزل مدخراتك لتحقيق أهدافك المالية، وخصّص زكاتك الشهرية أو المفتوحة بسجل منظم وحاسبة دائمة." },
+          { icon: "📈", title: "إحصائيات دقيقة وأرشيف شهري + PDF", desc: "رسوم بيانية لمسار الإنفاق وتوزيع الفئات، أرشفة تلقائية كل شهر، وتصدير كشف حساب PDF ونسخ احتياطي JSON." },
+          { icon: "🌍", title: "متوفر لأغلب دول العالم", desc: "يدعم العملات المحلية لمختلف الدول العربية والعالمية و3 لغات (العربية، الفرنسية، الإنجليزية) مع قفل حماية PIN." }
+        ],
+        featuresEn: [
+          { icon: "🛡️", title: "Safe Daily Spend Calculator", desc: "Automatically calculates how much you can safely spend per day based on remaining days in the month while reserving unpaid fixed bills." },
+          { icon: "🧾", title: "Expense & Extra Income Tracking", desc: "Categorize daily spending (essentials, bills, health, transport...) and choose whether to pay from your main balance or piggy bank." },
+          { icon: "📊", title: "Debts, Loans & Installments", desc: "Track money you owe, money owed to you, and monthly installments with clear progress bars and active/completed tabs." },
+          { icon: "🎯", title: "Piggy Bank, Goals & Zakat Calculator", desc: "Set aside savings for financial goals and manage monthly or open Zakat deductions with a dedicated log." },
+          { icon: "📈", title: "Analytics, Monthly Archive & PDF Export", desc: "Visual spending charts, automatic monthly archiving, PDF statement export, and full JSON backup & restore." },
+          { icon: "🌍", title: "Multi-Country, 3 Languages & PIN Lock", desc: "Supports local currencies worldwide, Arabic, French, and English interfaces, plus a 4-digit PIN security lock." }
+        ],
+        screenshots: [
+          { src: "assets/screenshots/1.jpg", title: "الشاشة الرئيسية والصرف الآمن اليومي", titleEn: "Home Dashboard & Safe Daily Spend", desc: "نظرة شاملة على الرصيد الحالي، المصاريف، الديون، السلف، مع حساب الصرف الآمن اليومي المقترح.", descEn: "Complete overview of current balance, expenses, debts, loans, and suggested safe daily spending." },
+          { src: "assets/screenshots/2.jpg", title: "تسجيل مصروف جديد بسهولة", titleEn: "Quick Expense Entry", desc: "اختر المبلغ والفئة (الضروريات، الفواتير، الصحة، المواصلات...) وحدد مصدر الدفع من الرصيد أو المدخرات.", descEn: "Enter amount, pick a category, and select payment source from balance or savings." },
+          { src: "assets/screenshots/3.jpg", title: "سجل المصاريف والبحث السريع", titleEn: "Expense History & Instant Search", desc: "استعرض جميع مصروفاتك وابحث بالعنوان أو الفئة أو فلتر حسب الرصيد والمدخرات.", descEn: "Browse all expenses, search by title or category, or filter by payment source." },
+          { src: "assets/screenshots/4.jpg", title: "إضافة مدخول إضافي", titleEn: "Add Extra Income", desc: "سجّل مصادر الدخل الإضافية ووجّهها مباشرة إلى الرصيد أو إلى الحصالة.", descEn: "Record extra income sources and route them directly to your balance or piggy bank." },
+          { src: "assets/screenshots/5.jpg", title: "الالتزامات الثابتة والأقساط (في الانتظار)", titleEn: "Pending Fixed Bills & Commitments", desc: "يحجز التطبيق مبالغ التزاماتك غير المدفوعة تلقائياً لضمان عدم المساس بها.", descEn: "Automatically reserves unpaid commitments so your safe daily budget stays accurate." },
+          { src: "assets/screenshots/6.jpg", title: "متابعة الأقساط المدفوعة والمتبقية", titleEn: "Installment Progress Tracking", desc: "شريط تقدم واضح يبيّن عدد الأشهر المدفوعة والمتبقية لكل التزام أو قسط.", descEn: "Clear progress bar showing paid and remaining months for every installment." },
+          { src: "assets/screenshots/7.jpg", title: "إدارة الديون التي عليك", titleEn: "Debts You Owe", desc: "تابع إجمالي ديونك النشطة والمنتهية وسجّل الدفعات الجزئية أو الكلية بضغطة زر.", descEn: "Track active and settled debts and log partial or full repayments effortlessly." },
+          { src: "assets/screenshots/8.jpg", title: "إدارة السلف المستحقة لك", titleEn: "Loans Owed to You", desc: "سجّل المبالغ التي أقرضتها للآخرين وتابع نسبة استرجاع كل سلفة بدقة.", descEn: "Keep track of money lent to others and monitor repayment percentages." },
+          { src: "assets/screenshots/9.jpg", title: "الحصالة وإدارة المدخرات", titleEn: "Piggy Bank & Savings", desc: "اعزل مدخراتك عن مصاريفك اليومية مع سجل كامل لحركات الإيداع والسحب.", descEn: "Separate your savings from daily spending with a complete deposit/withdrawal log." },
+          { src: "assets/screenshots/10.jpg", title: "الأهداف المالية الذكية", titleEn: "Smart Financial Goals", desc: "حدّد أهدافك المالية وتابع نسبة الإنجاز حتى تحقيق الهدف بالكامل.", descEn: "Set savings targets and monitor completion percentage until reached." },
+          { src: "assets/screenshots/11.jpg", title: "حاسبة الزكاة الشهرية والمفتوحة", titleEn: "Monthly & Open Zakat Calculator", desc: "خصّص مبلغ زكاة ثابت يُقتطع شهرياً من الراتب أو أخرج زكاة مفتوحة في أي يوم.", descEn: "Deduct a fixed monthly Zakat amount from salary or log open Zakat anytime." },
+          { src: "assets/screenshots/12.jpg", title: "سجل عمليات الزكاة", titleEn: "Zakat History Log", desc: "توثيق منظم لجميع مبالغ الزكاة المخرجة بالتاريخ والملاحظات.", descEn: "Organized record of all Zakat payments with dates and notes." },
+          { src: "assets/screenshots/13.jpg", title: "تقييم الأداء المالي وتوقع نهاية الشهر", titleEn: "Financial Performance & End-of-Month Forecast", desc: "تحليل ذكي لمتوسط الصرف اليومي وتوقع الرصيد المتبقي عند نهاية الشهرية.", descEn: "Smart daily spending average analysis and end-of-month balance projection." },
+          { src: "assets/screenshots/14.jpg", title: "مسار الإنفاق التراكمي", titleEn: "Cumulative Spending Curve", desc: "مخطط بياني يقارن إنفاقك الفعلي بسقف الميزانية يوماً بيوم.", descEn: "Visual chart comparing your actual cumulative spending against your budget ceiling." },
+          { src: "assets/screenshots/15.jpg", title: "توزيع المصاريف حسب الفئات", titleEn: "Category Breakdown Charts", desc: "رسوم دائرية واضحة توضّح نسبة الضروريات والكماليات ومصادر الدخل الإضافي.", descEn: "Clear pie charts showing essentials vs. extras and extra income breakdown." },
+          { src: "assets/screenshots/16.jpg", title: "سجل الشهريات والأرشيف", titleEn: "Monthly History & Archive", desc: "أرشفة تلقائية لكل شهر مع إمكانية استرجاع بيانات أخر شهر في أي وقت.", descEn: "Automatic monthly archiving with one-tap restoration of previous months." },
+          { src: "assets/screenshots/17.jpg", title: "إعدادات البلد والعملة والراتب", titleEn: "Country, Currency & Payday Settings", desc: "اختر بلدك وعملتك المحلية ويوم استلام الراتب ليتكيف التطبيق معك تلقائياً.", descEn: "Pick your country, local currency, and salary payday for automatic calibration." },
+          { src: "assets/screenshots/18.jpg", title: "لوحة التحكم في الأقسام والأرشيف", titleEn: "Modules & Archive Hub", desc: "وصول سريع لجميع الأهداف والديون والسلف وسجل الشهريات والجولة التعريفية.", descEn: "Quick navigation to goals, debts, loans, archives, and onboarding tour." },
+          { src: "assets/screenshots/19.jpg", title: "تصدير كشف حساب PDF والنسخ الاحتياطي", titleEn: "PDF Statement Export & JSON Backup", desc: "صدّر كشف حسابك الشهري بصيغة PDF أو احفظ نسخة احتياطية كاملة بصيغة JSON.", descEn: "Export clean PDF monthly statements or save full JSON backups locally." },
+          { src: "assets/screenshots/20.jpg", title: "دعم 3 لغات (العربية، الفرنسية، الإنجليزية)", titleEn: "3 Languages (Arabic, French, English)", desc: "واجهة متعددة اللغات تناسب جميع المستخدمين داخل الجزائر وخارجها.", descEn: "Multilingual UI built for users in Algeria and across the globe." },
+          { src: "assets/screenshots/21.jpg", title: "الأمان وقفل التطبيق برمز PIN", titleEn: "Security & 4-Digit PIN Lock", desc: "احمِ خصوصيتك برمز PIN من 4 أرقام مع تنبيه يومي لتسجيل مصروفاتك.", descEn: "Protect your financial privacy with a 4-digit PIN lock and daily reminders." }
+        ]
+      },
+      {
+        id: "coachi",
+        name: "كوتشي",
+        englishName: "Coachi",
+        tagline: "مدربك الرياضي الذكي لتنظيم التمارين ومتابعة التقدم",
+        taglineEn: "Your smart fitness coach for structured workouts and progress tracking",
+        shortDesc: "تطبيق لياقة بدنية متكامل لتوليد برامج التمارين المخصصة حسب مستواك، تتبع الأوزان والقياسات، وتنظيم روتينك التدريبي بدعم كامل للدول العربية.",
+        shortDescEn: "A complete fitness app to generate tailored workout programs based on your level, log weights and body progress, and structure your training routine.",
+        fullDesc: "رفيقك الرياضي الذكي لتصميم جداول تمارين مخصصة في النادي أو المنزل، تتبع التطور البدني والأوزان أسبوعاً بعد أسبوع، وتنظيم جلساتك التدريبية بواجهة عصرية.",
+        fullDescEn: "Your smart workout partner for building custom gym or home training plans, tracking weights and strength gains week after week, and staying consistent.",
+        category: "الرياضة واللياقة البدنية",
+        categoryEn: "Fitness & Workout",
+        status: "soon",
+        badge: "قريباً",
+        badgeEn: "Coming Soon",
+        icon: "assets/coachi_icon.png",
+        accentColor: "#0ea5e9",
+        apkUrl: "",
+        playStoreUrl: "",
+        appStoreUrl: "",
+        trialTitle: "🚀 التطبيق في المراحل النهائية قبل الإطلاق",
+        trialTitleEn: "🚀 In Final Stages Before Launch",
+        trialDesc: "نعمل على وضع اللمسات الأخيرة لتطبيق كوتشي. يمكنك تسجيل اهتمامك ليصلك رابط التحميل فور توفره.",
+        trialDescEn: "We are putting the finishing touches on Coachi. Register your interest below to get notified the moment it launches.",
+        trialBadge: "قريباً على الأندرويد",
+        trialBadgeEn: "Coming Soon on Android",
+        hasPricing: false,
+        features: [
+          { icon: "🏋️", title: "برامج تمارين مخصصة", desc: "خطط تدريبية ذكية تتكيف مع مستواك الرياضي وأهدافك سواء للتضخيم أو التنشيف أو اللياقة العامة." },
+          { icon: "📈", title: "سجل الأوزان والتطور البدني", desc: "تابع تقدمك في كل تمرين وسجّل أوزانك وتكراراتك لملاحظة تطور أدائك باستمرار." },
+          { icon: "⏱️", title: "تنظيم الجلسات وأوقات الراحة", desc: "واجهة عملية أثناء التمرين تساعدك على الالتزام بالجدول دون تشتت." },
+          { icon: "🌍", title: "مصمم للمستخدم العربي", desc: "واجهة عربية واضحة ومريحة مع دعم التخصيص الكامل لمختلف الدول العربية." }
+        ],
+        featuresEn: [
+          { icon: "🏋️", title: "Tailored Workout Programs", desc: "Smart training plans adapted to your fitness level and goals—bulking, cutting, or general fitness." },
+          { icon: "📈", title: "Weights & Progress Log", desc: "Track sets, reps, and weights for every exercise to visualize your strength gains over time." },
+          { icon: "⏱️", title: "Session & Rest Organization", desc: "Distraction-free workout interface designed to keep you focused during every session." },
+          { icon: "🌍", title: "Localized Multi-Country Experience", desc: "Clean interface supporting Arabic and international users with customizable settings." }
+        ],
+        screenshots: []
+      }
+    ];
+
+    function getFallbackIconDataUrl(name, color = "#10b981") {
+      const letter = (name || "F").trim().charAt(0).toUpperCase();
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160">
+        <defs>
+          <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="${color}"/>
+            <stop offset="100%" stop-color="#044e54"/>
+          </linearGradient>
+        </defs>
+        <rect width="160" height="160" rx="36" fill="url(#g)"/>
+        <text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="72" font-weight="bold">${letter}</text>
+      </svg>`;
+      return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+    }
+
+    async function loadAppsList() {
+      const cacheKey = "figano_apps_cache_v1";
+      let apps = DEFAULT_APPS;
+      try {
+        const cached = localStorage.getItem(cacheKey);
+        if (cached) {
+          const parsed = JSON.parse(cached);
+          if (Array.isArray(parsed) && parsed.length > 0) apps = parsed;
+        }
+      } catch (e) {}
+
+      if (FIGANO_CONFIG.appsScriptUrl) {
+        try {
+          const res = await fetch(FIGANO_CONFIG.appsScriptUrl + "?action=getApps");
+          const data = await res.json();
+          if (data && Array.isArray(data.apps) && data.apps.length > 0) {
+            apps = data.apps;
+            localStorage.setItem(cacheKey, JSON.stringify(apps));
+          }
+        } catch (err) {
+          console.warn("Using cached/default apps list:", err);
+        }
+      }
+      return apps;
+    }
+
+
+    const UI_TEXT = {
+      ar: {
+        pageTitle: "Figano Apps | تطبيقات ذكية لتبسيط حياتك اليومية",
+        toggleBtn: "EN",
+        navApps: "التطبيقات",
+        navAbout: "لماذا Figano Apps؟",
+        navContact: "تواصل معنا",
+        navCta: "تصفح التطبيقات",
+        heroBadge: "✨ استوديو تطوير التطبيقات الذكية",
+        heroTitle: 'تطبيقات عملية من <span>Figano Apps</span> لتسهيل حياتك اليومية',
+        heroSubtitle: "نصمّم ونطوّر تطبيقات موبايل عصرية تجمع بين البساطة، الأداء السريع، والفائدة العملية في الإدارة المالية، اللياقة البدنية، والإنتاجية اليومية.",
+        heroExplore: "📲 استكشف تطبيقاتنا",
+        heroContact: "💬 تواصل أو اقترح فكرة",
+        statApps: "تطبيقات ومشاريع",
+        statLang: "دعم متعدد اللغات",
+        statSupport: "دعم وتحديثات مستمرة",
+        appsTitle: "تطبيقات Figano Apps",
+        appsDesc: "حمّل تطبيقاتنا المتاحة مباشرة أو تعرّف على المشاريع القادمة قريباً.",
+        filterAll: "الكل",
+        filterAvailable: "متاح للتحميل",
+        filterSoon: "قريباً",
+        searchPlaceholder: "ابحث عن تطبيق...",
+        noMatch: "لا توجد تطبيقات مطابقة لبحثك حالياً.",
+        btnDownloadApk: "📲 تحميل APK",
+        btnDetailsLaunch: "🔔 التفاصيل والإطلاق",
+        btnFullDetails: "التفاصيل الكاملة ←",
+        aboutTitle: "ما الذي يميّز تطبيقاتنا؟",
+        aboutDesc: "نركّز في كل تطبيق نطلقه على حل مشكلة حقيقية بأبسط تجربة مستخدم ممكنة.",
+        values: [
+          { icon: "⚡", title: "خفة وسرعة في الأداء", desc: "تطبيقات مبنية بتقنيات حديثة تعمل بسلاسة عالية على مختلف هواتف الأندرويد دون استهلاك مفرط للبطارية." },
+          { icon: "🎨", title: "تصميم واضح وسهل الاستخدام", desc: "واجهات مرتبة باللغة العربية والإنجليزية تجعل الوصول إلى كل ميزة أمراً بديهياً من اللحظة الأولى." },
+          { icon: "🔒", title: "خصوصية وأمان لبياناتك", desc: "نحترم خصوصية المستخدم ونحرص على حفظ بياناتك بأمان مع خيارات النسخ الاحتياطي والحماية." },
+          { icon: "🤝", title: "دعم مباشر وتطوير مستمر", desc: "نستمع لملاحظات المستخدمين باستمرار ونضيف تحسينات ومزايا جديدة في كل تحديث." }
+        ],
+        contactTitle: "تواصل مع Figano Apps",
+        contactDesc: "هل لديك استفسار حول أحد تطبيقاتنا، طلب تفعيل، أو اقتراح لتطبيق جديد؟ راسلنا مباشرة عبر واتساب.",
+        labelName: "الاسم *",
+        placeholderName: "اكتب اسمك الكريم",
+        labelTopic: "الموضوع *",
+        topics: [
+          { val: "استفسار عام حول تطبيقات Figano Apps", text: "استفسار عام" },
+          { val: "طلب تفعيل أو مساعدة في تطبيق كرني", text: "تطبيق كرني (Karni)" },
+          { val: "استفسار حول تطبيق كوتشي القادم", text: "تطبيق كوتشي (Coachi)" },
+          { val: "اقتراح فكرة تطبيق جديد", text: "اقتراح فكرة تطبيق جديد" }
+        ],
+        labelMsg: "رسالتك *",
+        placeholderMsg: "اكتب رسالتك هنا...",
+        waSend: "إرسال عبر واتساب",
+        footerCopy: 'جميع الحقوق محفوظة © 2026 <strong dir="ltr">Figano Apps</strong>',
+        footerApps: "التطبيقات",
+        footerPrivacy: "سياسة الخصوصية",
+        footerSupport: "الدعم الفني",
+        privacyTitle: "سياسة الخصوصية — Figano Apps",
+        privacyIntro: "تلتزم Figano Apps بحماية خصوصية مستخدمي تطبيقاتها وموقعها الإلكتروني.",
+        privacyItems: [
+          "تُحفظ البيانات المالية والشخصية داخل تطبيقاتنا محلياً على جهاز المستخدم ولا يتم بيعها أو مشاركتها مع أي طرف ثالث.",
+          "المعلومات التي يرسلها المستخدم طوعاً عبر نماذج التواصل أو طلب التفعيل تُستخدم حصرياً لتقديم الدعم الفني وتفعيل الاشتراك.",
+          "لأي استفسار بخصوص الخصوصية يمكنكم التواصل معنا مباشرة عبر قسم الدعم الفني في الموقع."
+        ]
+      },
+      en: {
+        pageTitle: "Figano Apps | Smart Mobile Apps for Everyday Life",
+        toggleBtn: "عربي",
+        navApps: "Apps",
+        navAbout: "Why Figano Apps?",
+        navContact: "Contact",
+        navCta: "Browse Apps",
+        heroBadge: "✨ Smart Mobile App Studio",
+        heroTitle: 'Practical Apps by <span>Figano Apps</span> to Simplify Your Daily Life',
+        heroSubtitle: "We design and build modern mobile applications combining simplicity, fast performance, and real-world utility across personal finance, fitness, and productivity.",
+        heroExplore: "📲 Explore Our Apps",
+        heroContact: "💬 Contact or Suggest an Idea",
+        statApps: "Apps & Projects",
+        statLang: "Bilingual Support",
+        statSupport: "Continuous Updates",
+        appsTitle: "Figano Apps Portfolio",
+        appsDesc: "Download our available apps directly or discover upcoming releases.",
+        filterAll: "All",
+        filterAvailable: "Available",
+        filterSoon: "Coming Soon",
+        searchPlaceholder: "Search for an app...",
+        noMatch: "No apps match your current search.",
+        btnDownloadApk: "📲 Download APK",
+        btnDetailsLaunch: "🔔 Details & Launch",
+        btnFullDetails: "Full Details →",
+        aboutTitle: "What Makes Our Apps Stand Out?",
+        aboutDesc: "Every app we ship is focused on solving a real everyday problem with a clean, intuitive experience.",
+        values: [
+          { icon: "⚡", title: "Fast & Lightweight Performance", desc: "Built with modern cross-platform technology for smooth responsiveness and low battery usage." },
+          { icon: "🎨", title: "Clean & Intuitive Design", desc: "Thoughtful Arabic and English interfaces that make every feature effortless from day one." },
+          { icon: "🔒", title: "Privacy & Data Security", desc: "We respect user privacy—your personal records stay safely on your device with backup options." },
+          { icon: "🤝", title: "Direct Support & Regular Updates", desc: "We actively listen to user feedback and ship improvements and new features continuously." }
+        ],
+        contactTitle: "Contact Figano Apps",
+        contactDesc: "Have a question about one of our apps, an activation request, or a new app idea? Message us directly on WhatsApp.",
+        labelName: "Your Name *",
+        placeholderName: "Enter your name",
+        labelTopic: "Topic *",
+        topics: [
+          { val: "General inquiry about Figano Apps", text: "General Inquiry" },
+          { val: "Activation or support for Karni app", text: "Karni App" },
+          { val: "Inquiry about upcoming Coachi app", text: "Coachi App" },
+          { val: "Suggest a new app idea", text: "Suggest a New App" }
+        ],
+        labelMsg: "Message *",
+        placeholderMsg: "Write your message here...",
+        waSend: "Send via WhatsApp",
+        footerCopy: 'All rights reserved © 2026 <strong dir="ltr">Figano Apps</strong>',
+        footerApps: "Apps",
+        footerPrivacy: "Privacy Policy",
+        footerSupport: "Support",
+        privacyTitle: "Privacy Policy — Figano Apps",
+        privacyIntro: "Figano Apps is committed to protecting the privacy of users across our mobile apps and website.",
+        privacyItems: [
+          "Financial and personal data entered inside our apps is stored locally on the user's device and is never sold or shared with third parties.",
+          "Information voluntarily submitted via contact or activation forms is used strictly to provide technical support and license activation.",
+          "For any privacy questions, please reach out directly through the Support section on this website."
+        ]
+      }
+    };
+
+    let allApps = [];
+    let currentFilter = "all";
+
+    function applyLanguageUI() {
+      const lang = getCurrentLang();
+      const t = UI_TEXT[lang];
+
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+      document.title = t.pageTitle;
+
+      document.getElementById("langToggleBtn").textContent = t.toggleBtn;
+      document.getElementById("navApps").textContent = t.navApps;
+      document.getElementById("navAbout").textContent = t.navAbout;
+      document.getElementById("navContact").textContent = t.navContact;
+      document.getElementById("navCtaBtn").textContent = t.navCta;
+
+      document.getElementById("heroBadge").textContent = t.heroBadge;
+      document.getElementById("heroTitle").innerHTML = t.heroTitle;
+      document.getElementById("heroSubtitle").textContent = t.heroSubtitle;
+      document.getElementById("heroExploreBtn").textContent = t.heroExplore;
+      document.getElementById("heroContactBtn").textContent = t.heroContact;
+
+      document.getElementById("statAppsLabel").textContent = t.statApps;
+      document.getElementById("statLangLabel").textContent = t.statLang;
+      document.getElementById("statSupportLabel").textContent = t.statSupport;
+
+      document.getElementById("appsSectionTitle").textContent = t.appsTitle;
+      document.getElementById("appsSectionDesc").textContent = t.appsDesc;
+      document.getElementById("filterAll").textContent = t.filterAll;
+      document.getElementById("filterAvailable").textContent = t.filterAvailable;
+      document.getElementById("filterSoon").textContent = t.filterSoon;
+      document.getElementById("appSearchInput").placeholder = t.searchPlaceholder;
+
+      document.getElementById("aboutSectionTitle").textContent = t.aboutTitle;
+      document.getElementById("aboutSectionDesc").textContent = t.aboutDesc;
+      document.getElementById("valuesGrid").innerHTML = t.values.map(v => `
+        <div class="value-card">
+          <div class="value-icon">${v.icon}</div>
+          <h3>${v.title}</h3>
+          <p>${v.desc}</p>
+        </div>
+      `).join("");
+
+      document.getElementById("contactSectionTitle").textContent = t.contactTitle;
+      document.getElementById("contactSectionDesc").textContent = t.contactDesc;
+      document.getElementById("labelSenderName").textContent = t.labelName;
+      document.getElementById("senderName").placeholder = t.placeholderName;
+      document.getElementById("labelTopic").textContent = t.labelTopic;
+      document.getElementById("topic").innerHTML = t.topics.map(item =>
+        `<option value="${item.val}">${item.text}</option>`
+      ).join("");
+      document.getElementById("labelMessage").textContent = t.labelMsg;
+      document.getElementById("messageText").placeholder = t.placeholderMsg;
+      document.getElementById("waSendText").textContent = t.waSend;
+
+      document.getElementById("footerCopyright").innerHTML = t.footerCopy;
+      document.getElementById("footerApps").textContent = t.footerApps;
+      document.getElementById("footerPrivacy").textContent = t.footerPrivacy;
+      document.getElementById("footerSupport").textContent = t.footerSupport;
+
+      document.getElementById("privacyTitle").textContent = t.privacyTitle;
+      document.getElementById("privacyIntro").textContent = t.privacyIntro;
+      document.getElementById("privacyList").innerHTML = t.privacyItems.map(li => `<li>${li}</li>`).join("");
+
+      renderApps();
+    }
+
+    function renderApps() {
+      const lang = getCurrentLang();
+      const t = UI_TEXT[lang];
+      const grid = document.getElementById("appsGrid");
+      const query = document.getElementById("appSearchInput").value.trim().toLowerCase();
+
+      const filtered = allApps.filter(app => {
+        const matchesFilter = currentFilter === "all" || app.status === currentFilter;
+        const matchesSearch = !query ||
+          (app.name && app.name.toLowerCase().includes(query)) ||
+          (app.englishName && app.englishName.toLowerCase().includes(query)) ||
+          (app.shortDesc && app.shortDesc.toLowerCase().includes(query)) ||
+          (app.shortDescEn && app.shortDescEn.toLowerCase().includes(query)) ||
+          (app.category && app.category.toLowerCase().includes(query)) ||
+          (app.categoryEn && app.categoryEn.toLowerCase().includes(query));
+        return matchesFilter && matchesSearch;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div style="grid-column: 1/-1; text-align: center; padding: 36px; color: var(--text-muted); background: var(--bg-card); border-radius: 20px; border: 1px solid var(--border-color);">${t.noMatch}</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(app => {
+        const isAvailable = app.status === "available";
+        const fallbackUrl = getFallbackIconDataUrl(app.englishName || app.name, app.accentColor || "#10b981");
+        const iconSrc = app.icon || fallbackUrl;
+        const detailHref = `app.html?id=${encodeURIComponent(app.id)}`;
+
+        const displayTitle = lang === "en" ? (app.englishName || app.name) : app.name;
+        const subTitle = lang === "en" ? (app.name && app.name !== app.englishName ? app.name : "") : (app.englishName || "");
+        const displayCategory = lang === "en" ? (app.categoryEn || app.category) : app.category;
+        const displayBadge = lang === "en" ? (app.badgeEn || app.badge || (isAvailable ? "Available" : "Coming Soon")) : (app.badge || (isAvailable ? "متاح الآن" : "قريباً"));
+        const displayDesc = lang === "en" ? (app.shortDescEn || app.shortDesc) : app.shortDesc;
+
+        const primaryBtn = isAvailable && app.apkUrl
+          ? `<a href="${app.apkUrl}" target="_blank" rel="noopener" class="card-btn-main">${t.btnDownloadApk}</a>`
+          : `<a href="${detailHref}" class="card-btn-main soon-btn">${t.btnDetailsLaunch}</a>`;
+
+        return `
+          <article class="app-card">
+            <div>
+              <div class="app-card-top">
+                <div class="app-icon-wrap">
+                  <img src="${iconSrc}" alt="${displayTitle}" onerror="this.onerror=null;this.src='${fallbackUrl}';" />
+                </div>
+                <span class="app-status-badge ${isAvailable ? 'status-available' : 'status-soon'}">
+                  ${displayBadge}
+                </span>
+              </div>
+
+              <div class="app-category">${displayCategory || ''}</div>
+              <h3 class="app-title">
+                ${displayTitle}
+                ${subTitle ? `<small>(${subTitle})</small>` : ''}
+              </h3>
+              <p class="app-desc">${displayDesc}</p>
+            </div>
+
+            <div class="app-card-actions">
+              ${primaryBtn}
+              <a href="${detailHref}" class="card-btn-outline">${t.btnFullDetails}</a>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    document.getElementById("langToggleBtn").addEventListener("click", () => {
+      const next = getCurrentLang() === "ar" ? "en" : "ar";
+      setCurrentLang(next);
+      applyLanguageUI();
+    });
+
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentFilter = btn.dataset.filter;
+        renderApps();
+      });
+    });
+
+    document.getElementById("appSearchInput").addEventListener("input", renderApps);
+
+    document.getElementById("contactForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const lang = getCurrentLang();
+      const name = document.getElementById("senderName").value.trim();
+      const topic = document.getElementById("topic").value;
+      const msg = document.getElementById("messageText").value.trim();
+
+      const text = lang === "en"
+        ? `Hello Figano Apps Team 👋
+━━━━━━━━━━━━━━
+👤 Name: ${name}
+📌 Topic: ${topic}
+💬 Message: ${msg}
+━━━━━━━━━━━━━━`
+        : `السلام عليكم فريق Figano Apps 👋
+━━━━━━━━━━━━━━
+👤 الاسم: ${name}
+📌 الموضوع: ${topic}
+💬 الرسالة: ${msg}
+━━━━━━━━━━━━━━`;
+
+      window.open(`https://wa.me/${FIGANO_CONFIG.whatsappNumber}?text=${encodeURIComponent(text)}`, "_blank");
+    });
+
+    function openPrivacyModal() {
+      document.getElementById("privacyModal").classList.add("open");
+    }
+    function closePrivacyModal() {
+      document.getElementById("privacyModal").classList.remove("open");
+    }
+
+    (async function init() {
+      applyBrandLogo();
+      allApps = await loadAppsList();
+      document.getElementById("totalAppsCount").textContent = allApps.length + "+";
+      applyLanguageUI();
+    })();
+  </script>
+</body>
+</html>
