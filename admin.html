@@ -574,7 +574,7 @@
       <form id="loginForm" style="display: flex; flex-direction: column; gap: 14px; text-align: start;">
         <div class="field">
           <label for="loginPassword">كلمة المرور *</label>
-          <input type="password" id="loginPassword" required placeholder="أدخل كلمة المرور (الافتراضية: figano2026)" />
+          <input type="password" id="loginPassword" required placeholder="أدخل كلمة مرور الإدارة" />
         </div>
 
         <button type="submit" class="btn btn-primary" id="loginSubmitBtn" style="width: 100%; padding: 13px;">
@@ -582,7 +582,12 @@
         </button>
       </form>
 
-      <div style="margin-top: 18px;">
+      <div id="loginCloudNote" style="margin-top: 14px; font-size: 0.8rem; color: var(--text-muted);"></div>
+
+      <div style="margin-top: 16px; display: flex; flex-direction: column; gap: 8px; align-items: center;">
+        <button type="button" id="resetLoginUrlBtn" style="display: none; background: none; border: none; color: #f59e0b; font-family: inherit; font-size: 0.82rem; cursor: pointer; text-decoration: underline;">
+          مسح رابط السحابة المحفوظ والدخول بالوضع المحلي
+        </button>
         <a href="index.html" style="color: var(--text-muted); font-size: 0.86rem; text-decoration: none;">← العودة إلى الموقع الرئيسي</a>
       </div>
     </div>
@@ -916,7 +921,8 @@
     const STORAGE_APPS_KEY = "figano_apps_cache_v1";
     const STORAGE_SCRIPT_URL_KEY = "figano_apps_script_url";
     const STORAGE_PASS_KEY = "figano_admin_session_pass";
-    const DEFAULT_LOCAL_PASS = "figano2026";
+    const DEFAULT_LOCAL_PASS = "FIGANO_ANOUAR_2026";
+    const DEFAULT_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxYLGvbCygYlHu_yu0Jn3rxlJ_K1oyJY5BS54ccY9UgK6-3BUHWqo3C-Dxl-ALbWuy_/exec"; // ضع رابط Google Apps Script /exec هنا ليبقى محفوظاً دائماً على GitHub
     const LOGO_PATH = "assets/figano_logo.png";
 
     const DEFAULT_LOGO_SVG = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(
@@ -1047,7 +1053,7 @@ const DEFAULT_APPS = [
     let appsList = [];
 
     function getScriptUrl() {
-      return (localStorage.getItem(STORAGE_SCRIPT_URL_KEY) || "").trim();
+      return (localStorage.getItem(STORAGE_SCRIPT_URL_KEY) || DEFAULT_SCRIPT_URL || "").trim();
     }
 
     function getSessionPass() {
@@ -1118,9 +1124,10 @@ const DEFAULT_APPS = [
             return;
           }
         } else {
-          const localCustomPass = localStorage.getItem("figano_local_admin_pass") || DEFAULT_LOCAL_PASS;
-          if (pass !== localCustomPass) {
-            showToast("كلمة المرور غير صحيحة (الافتراضية: figano2026)");
+          const localCustomPass = localStorage.getItem("figano_local_admin_pass");
+          const isValid = (pass === DEFAULT_LOCAL_PASS) || (localCustomPass && pass === localCustomPass);
+          if (!isValid) {
+            showToast("كلمة المرور غير صحيحة");
             btn.disabled = false;
             btn.textContent = "🔐 تسجيل الدخول";
             return;
@@ -1720,8 +1727,28 @@ const DEFAULT_APPS = [
       await persistAppsToStorageAndCloud();
     }
 
+    function refreshLoginStatusNote() {
+      const url = getScriptUrl();
+      const note = document.getElementById("loginCloudNote");
+      const resetBtn = document.getElementById("resetLoginUrlBtn");
+      if (url) {
+        note.textContent = "🟢 الوضع السحابي مفعّل (التحقق عبر Google Apps Script)";
+        resetBtn.style.display = "inline-block";
+      } else {
+        note.textContent = "🟡 الوضع المحلي (غير مرتبط برابط Apps Script بعد)";
+        resetBtn.style.display = "none";
+      }
+    }
+
+    document.getElementById("resetLoginUrlBtn").addEventListener("click", () => {
+      localStorage.removeItem(STORAGE_SCRIPT_URL_KEY);
+      refreshLoginStatusNote();
+      showToast("تم مسح رابط السحابة المحفوظ. يمكنك الآن الدخول محلياً.");
+    });
+
     // Init
     initLogos();
+    refreshLoginStatusNote();
     if (getSessionPass()) {
       openDashboard();
     }
