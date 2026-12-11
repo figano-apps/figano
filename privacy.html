@@ -16,7 +16,7 @@
       --muted: #64748b;
       --border: #e2e8f0;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: 'Readex Pro', sans-serif;
       background: var(--bg);
@@ -87,6 +87,7 @@
       padding-left: 20px;
     }
     a { color: var(--primary); text-decoration: none; font-weight: 600; }
+    a:hover { text-decoration: underline; }
   </style>
 </head>
 <body>
@@ -110,12 +111,29 @@
     <h2>3. بيانات التفعيل والتواصل</h2>
     <p>عند إدخال رقم الهاتف أو رمز البلد لتفعيل الاشتراك مدى الحياة، تُستخدم هذه المعلومات حصرياً للتحقق من صلاحية كود التفعيل وحماية حسابك، ولا تُستخدم لأي أغراض إعلانية.</p>
 
-    <h2>4. التواصل معنا</h2>
+    <h2 id="delete-account">4. حذف البيانات وطلب حذف الحساب</h2>
+    <p>يُطوَّر تطبيق <strong>كَرْنِي (KARNI)</strong> بواسطة <strong>Figano Apps</strong>، ويمكنك في أي وقت حذف بياناتك المرتبطة بالتطبيق أو طلب حذف الحساب باتباع الخطوات التالية:</p>
+    <ul>
+      <li><strong>حذف النسخة الاحتياطية وإلغاء ربط Google Drive:</strong> يمكنك إلغاء ربط حساب Google من داخل إعدادات التطبيق، وحذف ملف النسخ الاحتياطي الخاص بالتطبيق من حسابك الشخصي في Google Drive، أو سحب صلاحية الوصول من إعدادات أمان حساب Google الخاص بك.</li>
+      <li><strong>حذف البيانات المحلية من الجهاز:</strong> يمكنك حذف السجلات من داخل التطبيق أو مسح بيانات التطبيق / إلغاء تثبيته من إعدادات هاتفك لإزالة البيانات المحفوظة محلياً.</li>
+      <li><strong>طلب حذف البيانات المرتبطة بالتفعيل أو الحساب:</strong> يمكنك إرسال طلب حذف بياناتك المرتبطة بالتفعيل أو الحساب عبر البريد الإلكتروني <a href="mailto:anouar.7cet@gmail.com?subject=%D8%B7%D9%84%D8%A8%20%D8%AD%D8%B0%D9%81%20%D8%A7%D9%84%D8%AD%D8%B3%D8%A7%D8%A8%20%D9%88%D8%A7%D9%84%D8%A8%D9%8A%D8%A7%D9%86%D8%A7%D8%AA%20-%20KARNI">anouar.7cet@gmail.com</a> مع توضيح تفاصيل الطلب ليتم معالجته وإزالة أي بيانات مرتبطة بالتفعيل لدى المطوّر، مع العلم أن النسخ الاحتياطية المخزّنة في Google Drive الشخصي تبقى تحت إدارتك المباشرة ولا يتم الاحتفاظ بأي بيانات بعد حذفها إلا ما يقتضيه الامتثال القانوني أو منع إساءة الاستخدام إن وُجد.</li>
+    </ul>
+
+    <h2>5. التواصل معنا</h2>
     <p>لأي استفسار حول الخصوصية أو بياناتك، يمكنك التواصل معنا عبر البريد الإلكتروني: <a href="mailto:anouar.7cet@gmail.com">anouar.7cet@gmail.com</a></p>
 
     <div class="en-box">
       <h2>Privacy Policy Summary (English)</h2>
       <p><strong>KARNI</strong> (developed by <strong>Figano Apps</strong>) stores all personal financial records locally on your device. When you choose to connect your Google account for cloud backup, the app uses the restricted <code>https://www.googleapis.com/auth/drive.appdata</code> scope solely to store and restore your app backup file inside its dedicated hidden app folder. We do not access, read, sell, or share any other files on your Google Drive or personal data with third parties.</p>
+
+      <h2 id="account-deletion-en">Data &amp; Account Deletion</h2>
+      <p><strong>KARNI</strong> is developed by <strong>Figano Apps</strong>. To delete your app data or request account/activation data deletion:</p>
+      <ul>
+        <li><strong>Cloud backup &amp; Google account:</strong> Disconnect Google backup in the app settings, remove the app's backup data from your personal Google Drive, or revoke access in your Google Account permissions.</li>
+        <li><strong>Local device data:</strong> Delete entries in the app or clear app data / uninstall the app from your device settings.</li>
+        <li><strong>Deletion request:</strong> Email <a href="mailto:anouar.7cet@gmail.com?subject=Account%20and%20Data%20Deletion%20Request%20-%20KARNI">anouar.7cet@gmail.com</a> to request deletion of associated activation/account records; personal Google Drive backups remain under your control, and any completed deletion removes associated data except where retention is required by law or security/fraud prevention.</li>
+      </ul>
+
       <ul>
         <li><strong>Developer Contact:</strong> <a href="mailto:anouar.7cet@gmail.com">anouar.7cet@gmail.com</a></li>
         <li><strong>Home Page:</strong> <a href="https://figano-apps.github.io/figano/">https://figano-apps.github.io/figano/</a></li>
@@ -124,3 +142,4 @@
   </div>
 </body>
 </html>
+
